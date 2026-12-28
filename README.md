@@ -17,6 +17,17 @@ Two modes:
 
 ## Running
 
+On Windows, double-click **`start.cmd`** (or run `.\start.ps1`). It checks for Node.js 20.19+ / 22.12+, installs dependencies when they are missing or stale, starts the dev server and opens the browser. If a dev server for this project is already running, it opens that one instead.
+
+```powershell
+.\start.ps1                       # dev server on http://localhost:5173
+.\start.ps1 -Port 5180 -NoBrowser # pick a port, don't open a browser
+.\start.ps1 -Lan                  # also reachable from other devices on your network
+.\start.ps1 -Preview              # build and serve the production bundle
+```
+
+Or with npm directly:
+
 ```bash
 npm install
 npm run dev        # http://localhost:5173
