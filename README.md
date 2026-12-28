@@ -1,0 +1,90 @@
+# Mod Shop — NFSU2-style car mod simulator
+
+A browser garage for three specific vehicles:
+
+| Vehicle | Id | Notes |
+| --- | --- | --- |
+| 2015 Mitsubishi Lancer Evolution Final Edition | `evoXFE` | Full aftermarket build sheet modeled (see below) |
+| 2026 Ford F-150 STX SuperCrew 4x4 (5.5 ft box) | `f150Stx` | 2.7 EcoBoost V6 or 5.0 Coyote V8 |
+| 2026 Subaru Outback Wilderness | `outbackWilderness` | 2.4 turbo boxer, cladding / flares |
+
+Two modes:
+
+- **Garage** — install parts by category, change paint / wheels / tires / ride height / tint / lighting / aero, and inspect the result from showroom, wheel, engine bay, underbody and drivetrain X-ray cameras. Stats (power, torque, weight, clutch capacity, ground clearance, tire size) and a fitment / compatibility checker update live.
+- **Ergo Lab** — adjust seat track, seat height, cushion tilt, recline, steering wheel tilt and telescope (and pedal extenders when "unlock ranges" is on) for a driver of any stature, and see posture angles, headroom, knee clearance, sightlines over the hood and to signals, cluster visibility through the wheel and pillar-gauge glance angle, scored against published comfort ranges. Auto-fit finds the best settings; "Compare all 3" puts the same driver in every vehicle.
+
+**Engine Start** plays a procedural idle for the selected engine (starter, firing-order pulse train, intake, turbo whistle, boost-solenoid tick); exhaust, intake and boost-control parts change the sound. **Rev** blips the throttle.
+
+## Running
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # type-check + production build into dist/
+npm run lint
+npm run ergo:check # prints ergonomics metrics for 5th / 50th / 95th percentile drivers in every vehicle
+```
+
+Builds autosave to `localStorage`. **Builds** saves / loads named builds; **Share** copies a URL with the build encoded in the hash.
+
+Keyboard: **H** hides / shows the side panels (useful in the interior and driver's-eye views and on small screens).
+
+## Evo X build sheet
+
+All of these are installable from the menus (or at once with "Install all build-sheet parts"):
+
+| Part number | What it is | Slot |
+| --- | --- | --- |
+| GRI 057033 | GrimmSpeed 3-port electronic boost control solenoid | Boost control |
+| MAP EVOX-TP-GESI-O2 | MAP catted test pipe (GESi cat) with extra O2 bung | Test pipe / cat |
+| EXE MM062HD + MAP EVOX-CMC-REV2-LHD+OEMCMC + ACT 884006P + MIT 2317A001 + RAD 20-0262 | Twin-plate clutch kit, CMC upgrade, Monoloc collar, OEM throwout bearing, fork stop — modeled as one clutch bundle | Clutch |
+| MAP EVOX-O2E-REC-3D-BLK | MAP O2 eliminator downpipe, recirculated wastegate | Downpipe |
+| MAP EVOX-TIP | MAP 3" turbo inlet pipe | Turbo inlet |
+| EIB 6049.140 | Eibach Pro-Kit lowering springs | Springs |
+| MAP EVOX-AI-Rev3-WB | MAP intake Rev3 with BCS vent port | Intake |
+| REX R158 | Dual A-pillar gauge pod | Gauge pod |
+| AEM 30-4110 | AEM UEGO wideband AFR gauge (sensor shown in the test-pipe bung) | Wideband gauge |
+| AEM 30-4406 | AEM digital boost gauge | Boost gauge |
+| RAL MF10-UR-BLK/WH | Rally Armor UR mud flaps, black with white logo | Mud flaps |
+
+The compatibility checker knows how these interact: the downpipe / test pipe chain must mate, the wideband needs the extra bung, the gauges need the pod, the 3-port EBCS vents into the intake's port, the 3" intake wants the 3" inlet, the clutch must hold the engine's torque, and bolt-ons without a tune only deliver part of their gain.
+
+## Accuracy and approximations
+
+- **Bodies are procedural stand-ins** built at the real wheelbase, length, width, height, track and tire size. Shapes are simplified; they are not scanned or licensed models.
+- **Part geometry is approximate.** Positions, pipe routing and sizes are plausible, not measured from the parts.
+- **Power / torque gains are estimates** (marked `EST.`) unless the manufacturer publishes a figure. Real results depend on the tune, fuel and dyno.
+- **Ergonomics** use anthropometric segment ratios scaled by stature and a 2D two-bone IK model of the driver. Cabin hard points (H-point, heel point, wheel center, cluster, headliner) are estimated from published headroom / legroom figures, and adjustment ranges are estimates for each vehicle. Comfort ranges follow published preferred-driving-posture studies (Porter & Gyi; Hanson et al.). Treat the scores as comparative, not as a substitute for sitting in the car.
+- **Engine sound is synthesized**, not recorded. It follows each engine's cylinder count, firing order and idle speed.
+
+## Dropping in real 3D models (.glb)
+
+If a file exists at `public/models/<vehicleId>.glb` (`evoXFE.glb`, `f150Stx.glb`, `outbackWilderness.glb`), it replaces the procedural body in showroom views. X-ray views keep the ghosted procedural shell, and the procedural wheels, cabin and part meshes stay in place.
+
+Author the model in the **vehicle frame**:
+
+- meters, **+X forward**, **+Y up**, **+Z to the passenger side** (the driver sits at −Z, left-hand drive)
+- origin **on the ground plane, midway between the axles**, on the centerline
+
+Node and material naming:
+
+| Name | Effect |
+| --- | --- |
+| `wheel_FL`, `wheel_FR`, `wheel_RL`, `wheel_RR` (any node starting `wheel_`) | Hidden; the simulator draws wheels and tires so rim / tire / lift mods work |
+| `anchor_<name>` (empty) | Overrides the part-mount anchor `<name>`, e.g. `anchor_engine`, `anchor_turbo`, `anchor_airbox`, `anchor_bcs`, `anchor_downpipeEnd`, `anchor_testPipeEnd`, `anchor_muffler`, `anchor_transmission`, `anchor_clutch`, `anchor_gaugePod`, `anchor_dashTop`, `anchor_spoiler`, `anchor_roof`, `anchor_exhaustStart`, `anchor_tailpipe`, `anchor_transferCase`, `anchor_bedCenter` |
+| material name containing `paint`, or node name starting `body` | Gets the selected paint color / finish |
+| material name containing `glass` | Gets the selected window tint opacity |
+
+## Project layout
+
+```
+src/
+  data/        vehicles, parts catalog, derived values, stats, compatibility rules
+  scene/       r3f garage, camera rig, procedural bodies / wheels / cabin, part meshes
+  ergo/        anthropometry, comfort ranges, kinematics, auto-fit, manikin, 2D side view
+  audio/       Web Audio engine synth
+  ui/          HUD panels (menu, paint, stats, ergo, compare, builds)
+scripts/       ergo-check.ts (headless metrics dump)
+```
+
+Stack: Vite, React 19, TypeScript, three.js with @react-three/fiber and drei, zustand.
