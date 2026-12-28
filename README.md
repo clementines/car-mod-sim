@@ -17,7 +17,7 @@ Two modes:
 
 ## Running
 
-On Windows, double-click **`start.cmd`** (or run `.\start.ps1`). It checks for Node.js 20.19+ / 22.12+, installs dependencies when they are missing or stale, starts the dev server and opens the browser. If a dev server for this project is already running, it opens that one instead.
+On Windows, double-click **`start.cmd`** (or run `.\start.ps1`). It checks for Node.js 20.19+ / 22.12+, installs dependencies when they are missing or stale, starts the dev server and opens the browser. If a dev server for this project is already running, it opens that one instead. Double-click **`stop.cmd`** (or run `.\stop.ps1`) to stop the dev and preview servers for this project only.
 
 ```powershell
 .\start.ps1                       # dev server on http://localhost:5173
