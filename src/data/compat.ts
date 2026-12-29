@@ -15,7 +15,7 @@ export interface ExhaustLink {
   part: Part;
 }
 
-const EXHAUST_ORDER = ['downpipe', 'testPipe', 'catback'];
+const EXHAUST_ORDER = ['downpipe', 'testPipe', 'dpf', 'catback'];
 
 export function exhaustChain(build: Build): ExhaustLink[] {
   return EXHAUST_ORDER.map((slot) => ({ slot, part: getPart(build.parts[slot]) }))
@@ -50,9 +50,12 @@ export function checkBuild(v: Vehicle, build: Build): CompatMessage[] {
   }
   const catted = chain.some((l) => l.part.exhaust?.catted);
   if (chain.length && !catted) msgs.push({ severity: 'warn', text: 'No catalytic converter in the exhaust path (not emissions legal).' });
-  const nonStockExhaust = chain.filter((l) => !l.part.stock && l.slot !== 'catback');
+  const nonStockExhaust = chain.filter((l) => !l.part.stock && (l.slot === 'downpipe' || l.slot === 'testPipe'));
   if (nonStockExhaust.length) {
     msgs.push({ severity: 'info', text: 'Aftermarket downpipe / test pipe: expect a check-engine light and emissions-legality issues without a tune.' });
+  }
+  if (ids.has('golf-dpf-delete')) {
+    msgs.push({ severity: 'warn', text: 'DPF delete: not emissions legal. The factory calibration expects the particulate filter.' });
   }
 
   // Wideband sensor needs a bung
@@ -93,6 +96,9 @@ export function checkBuild(v: Vehicle, build: Build): CompatMessage[] {
   }
   if (ids.has('evo-clutch-kit-exedy')) {
     msgs.push({ severity: 'ok', text: 'Twin-plate kit includes CMC upgrade, Monoloc collar, OEM throwout bearing and fork stop.' });
+  }
+  if (ids.has('golf-clutch-sbc-stage2')) {
+    msgs.push({ severity: 'ok', text: 'South Bend Stage 2 Daily clutch, listed at 395 lb-ft, keeps the dual-mass flywheel.' });
   }
 
   // Tire clearance

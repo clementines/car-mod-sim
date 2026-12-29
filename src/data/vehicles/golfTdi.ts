@@ -116,6 +116,8 @@ export const golfTdi: Vehicle = {
     turbo: [1.58, 0.5, 0.16],
     airbox: [1.72, 0.7, -0.52],
     exhaustStart: [1.05, 0.28, 0.08],
+    dpf: [0.58, 0.24, 0.14],
+    dpfEnd: [0.22, 0.24, 0.16],
     muffler: [-1.55, 0.28, 0.22],
     transmission: [1.22, 0.48, -0.42],
     clutch: [1.22, 0.52, -0.28],
@@ -125,7 +127,9 @@ export const golfTdi: Vehicle = {
   },
   defaultParts: {
     intake: 'golf-stock-intake',
+    dpf: 'golf-stock-dpf',
     catback: 'golf-stock-exhaust',
+    clutch: 'golf-stock-clutch',
     suspension: 'golf-stock-suspension',
     rims: 'golf-stock-rims',
     tires: 'golf-stock-tires',
@@ -147,6 +151,7 @@ export const golfTdi: Vehicle = {
   drivenAxles: 'fwd',
   notes: [
     '2013 US Golf TDI 4-door (Mk6): 2.0L turbodiesel, 140 hp / 236 lb-ft, 6-speed manual, FWD.',
-    'Stock clutch capacity is an estimate. TDI tunes are approximations and need the emissions equipment the car was sold with.',
+    'Stock clutch capacity is an estimate. The modeled South Bend Stage 2 Daily clutch is rated 395 lb-ft in retailer listings.',
+    'A DPF delete is modeled as a straight pipe and is not emissions legal. The factory calibration expects the filter.',
   ],
 };

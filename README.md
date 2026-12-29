@@ -6,7 +6,7 @@ A browser garage for three specific vehicles:
 | --- | --- | --- |
 | 2015 Mitsubishi Lancer Evolution Final Edition | `evoXFE` | Full aftermarket build sheet modeled (see below) |
 | 2026 Ford F-150 STX SuperCrew 4x4 (5.5 ft box) | `f150Stx` | 2.7 EcoBoost V6 or 5.0 Coyote V8 |
-| 2013 Volkswagen Golf TDI 4-door | `golfTdi` | 2.0L turbodiesel, 6-speed manual, FWD hatch |
+| 2013 Volkswagen Golf TDI 4-door | `golfTdi` | 2.0L turbodiesel, 6-speed manual, FWD hatch. DPF delete and South Bend Stage 2 Daily clutch are modeled. |
 
 Two modes:
 

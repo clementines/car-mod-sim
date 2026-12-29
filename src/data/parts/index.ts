@@ -41,6 +41,7 @@ export const SLOT_LABELS: Record<string, string> = {
   tune: 'ECU',
   downpipe: 'Downpipe',
   testPipe: 'Test pipe / cat',
+  dpf: 'DPF',
   catback: 'Cat-back',
   clutch: 'Clutch',
   suspension: 'Springs / lift',
