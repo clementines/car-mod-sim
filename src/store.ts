@@ -92,12 +92,12 @@ const initial = (() => {
   const builds = {
     evoXFE: defaultBuild('evoXFE'),
     f150Stx: defaultBuild('f150Stx'),
-    outbackWilderness: defaultBuild('outbackWilderness'),
+    golfTdi: defaultBuild('golfTdi'),
   } as Record<VehicleId, Build>;
   const ergo = {
     evoXFE: { ...VEHICLES.evoXFE.cabin.defaults },
     f150Stx: { ...VEHICLES.f150Stx.cabin.defaults },
-    outbackWilderness: { ...VEHICLES.outbackWilderness.cabin.defaults },
+    golfTdi: { ...VEHICLES.golfTdi.cabin.defaults },
   } as Record<VehicleId, ErgoSettings>;
   const stored = loadJson<{ builds?: Record<VehicleId, Build>; ergo?: Record<VehicleId, ErgoSettings>; vehicleId?: VehicleId; driver?: DriverState } | null>(
     LS_CURRENT,
@@ -137,7 +137,7 @@ export const useStore = create<State>((set, get) => ({
   unlockRanges: false,
   showSightlines: true,
   engineOn: false,
-  saved: loadJson<SavedBuild[]>(LS_SAVED, []),
+  saved: loadJson<SavedBuild[]>(LS_SAVED, []).filter((s) => s.build && VEHICLES[s.build.vehicleId]),
 
   setVehicle: (id) => set({ vehicleId: id, engineOn: false }),
   setMode: (m) => set({ mode: m, view: m === 'ergo' ? 'ergoSide' : 'front34', category: null }),
@@ -193,6 +193,7 @@ export const useStore = create<State>((set, get) => ({
     set({ saved: next });
   },
   loadBuild: (b) => {
+    if (!VEHICLES[b.vehicleId]) return;
     const clean = sanitize(b);
     set({ vehicleId: clean.vehicleId, builds: { ...get().builds, [clean.vehicleId]: clean } });
   },

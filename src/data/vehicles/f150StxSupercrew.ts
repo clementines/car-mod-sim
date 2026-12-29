@@ -160,6 +160,7 @@ export const f150Stx: Vehicle = {
   ],
   defaultPaint: { name: 'Carbonized Gray', color: '#4d4f53', finish: 'metallic', roofColor: null },
   mechanicalLayout: 'longitudinalV',
+  drivenAxles: '4wd',
   notes: [
     'STX: 2.7L EcoBoost standard; 5.0L V8 shown as an option.',
     'Curb weight and some dimensions are approximate for this configuration.',

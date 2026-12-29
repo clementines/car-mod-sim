@@ -154,6 +154,7 @@ export const evoXFE: Vehicle = {
   defaultPaint: { name: 'Rally Red', color: '#b4121b', finish: 'gloss', roofColor: '#0b0b0d' },
   stockClutchCapacityLbFt: 360,
   mechanicalLayout: 'transverseI4',
+  drivenAxles: 'awd',
   notes: [
     'Final Edition: black roof, dark BBS 18" wheels, 303 hp / 305 lb-ft (US rating).',
     'Stock clutch torque capacity is an estimate.',

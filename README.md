@@ -6,7 +6,7 @@ A browser garage for three specific vehicles:
 | --- | --- | --- |
 | 2015 Mitsubishi Lancer Evolution Final Edition | `evoXFE` | Full aftermarket build sheet modeled (see below) |
 | 2026 Ford F-150 STX SuperCrew 4x4 (5.5 ft box) | `f150Stx` | 2.7 EcoBoost V6 or 5.0 Coyote V8 |
-| 2026 Subaru Outback Wilderness | `outbackWilderness` | 2.4 turbo boxer, cladding / flares |
+| 2013 Volkswagen Golf TDI 4-door | `golfTdi` | 2.0L turbodiesel, 6-speed manual, FWD hatch |
 
 Two modes:
 
@@ -70,7 +70,7 @@ The compatibility checker knows how these interact: the downpipe / test pipe cha
 
 ## Dropping in real 3D models (.glb)
 
-If a file exists at `public/models/<vehicleId>.glb` (`evoXFE.glb`, `f150Stx.glb`, `outbackWilderness.glb`), it replaces the procedural body in showroom views. X-ray views keep the ghosted procedural shell, and the procedural wheels, cabin and part meshes stay in place.
+If a file exists at `public/models/<vehicleId>.glb` (`evoXFE.glb`, `f150Stx.glb`, `golfTdi.glb`), it replaces the procedural body in showroom views. X-ray views keep the ghosted procedural shell, and the procedural wheels, cabin and part meshes stay in place.
 
 Author the model in the **vehicle frame**:
 

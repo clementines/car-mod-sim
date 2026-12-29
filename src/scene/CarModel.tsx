@@ -202,7 +202,7 @@ export function CarModel() {
   const R = ws.tireDiameter / 2;
   const wb = v.dims.wheelbase / 2;
   const steer = mode === 'garage' && (view === 'front34' || view === 'rear34' || view === 'side') ? 0.2 : 0;
-  const caliper = v.id === 'evoXFE' ? '#c3121c' : v.id === 'f150Stx' ? '#1a1a1a' : '#6b6e73';
+  const caliper = v.id === 'evoXFE' ? '#c3121c' : v.id === 'f150Stx' ? '#1a1a1a' : '#8a8d92';
 
   const procedural = (
     <ProceduralBody v={v} paint={build.paint} tint={tint} lightTintColor={lightTint(build)} xray={xray} clip={clip} />

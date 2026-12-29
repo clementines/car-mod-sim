@@ -2,7 +2,7 @@ import { AemGauge, GaugePod } from './gauges';
 import { FrontLip, LightBar, Mudflaps, Springs } from './common';
 import { CmcBracket, EvoBcs, EvoCatback, EvoClutch, EvoDownpipe, EvoFrontPipe, EvoInlet, EvoIntake, EvoWing } from './evo';
 import { BedRack, RunningBoards, Tonneau, TruckExhaust, TruckIntake } from './truck';
-import { BoxerExhaust, BoxerIntake, RockSliders, RoofBasket, RoofRails, SkidPlate } from './outback';
+import { GolfExhaust, GolfIntake, GolfSpoiler } from './golf';
 import type { PartMesh } from './types';
 
 export const PART_MESHES: Record<string, PartMesh> = {
@@ -26,10 +26,7 @@ export const PART_MESHES: Record<string, PartMesh> = {
   tonneau: Tonneau,
   runningBoards: RunningBoards,
   bedRack: BedRack,
-  boxerIntake: BoxerIntake,
-  boxerExhaust: BoxerExhaust,
-  roofRails: RoofRails,
-  roofBasket: RoofBasket,
-  skidPlate: SkidPlate,
-  rockSliders: RockSliders,
+  golfIntake: GolfIntake,
+  golfExhaust: GolfExhaust,
+  golfSpoiler: GolfSpoiler,
 };

@@ -258,11 +258,10 @@ export function ProceduralBody({ v, paint, tint, lightTintColor, xray, clip }: P
         </group>
       )}
 
-      {v.body.style === 'wagon' && (
+      {v.body.style === 'hatch' && (
         <group>
-          <Box pos={[2.3, 0.45, 0]} size={[0.14, 0.16, 1.55]} material={xray ? GHOST : claddingMat} />
-          <Box pos={[-2.45, 0.45, 0]} size={[0.14, 0.16, 1.55]} material={xray ? GHOST : claddingMat} />
-          <Box pos={[2.37, 0.38, 0]} size={[0.04, 0.06, 0.9]} material={xray ? GHOST : MAT.copper()} />
+          <Box pos={[b.grille.pos[0] + 0.01, b.grille.pos[1] + 0.02, 0]} size={[0.02, 0.025, b.grille.size[2] * 0.92]} material={xray ? GHOST : MAT.chrome()} />
+          <Box pos={[Math.min(...b.lowerTop.map((p) => p[0])) + 0.04, 0.28, 0]} size={[0.08, 0.06, 1.35]} material={trim} />
         </group>
       )}
 

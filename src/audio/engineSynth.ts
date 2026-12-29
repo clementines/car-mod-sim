@@ -14,9 +14,9 @@ function buildCycleBuffer(ctx: AudioContext, e: EngineProfile): AudioBuffer {
   const buf = ctx.createBuffer(1, len, sr);
   const data = buf.getChannelData(0);
   const perCyl = e.displacementL / e.cylinders;
-  const f1 = 150 - perCyl * 70;
+  const f1 = 150 - perCyl * 70 - (e.diesel ? 22 : 0);
   const f2 = f1 * 2.35;
-  const bankDelay = e.layout === 'V8' ? 0.0016 : e.layout === 'Boxer4' ? 0.0011 : 0.0004;
+  const bankDelay = e.layout === 'V8' ? 0.0016 : 0.0004;
   const pulseLen = Math.round(0.09 * sr);
   let seed = 1234567;
   const rand = () => {
@@ -161,11 +161,11 @@ export class EngineSynth {
     src.connect(sat).connect(lp).connect(shelf).connect(exhaustGain).connect(master);
     src.start(t0);
 
-    // sub rumble for V8 / boxer character
+    // sub rumble for V8 / diesel character
     const sub = ctx.createOscillator();
     sub.frequency.value = firing / 2;
     const subGain = ctx.createGain();
-    subGain.gain.value = profile.layout === 'V8' || profile.layout === 'Boxer4' ? 0.08 : 0.03;
+    subGain.gain.value = profile.diesel ? 0.07 : profile.layout === 'V8' ? 0.08 : 0.03;
     sub.connect(subGain).connect(master);
     sub.start(t0);
 

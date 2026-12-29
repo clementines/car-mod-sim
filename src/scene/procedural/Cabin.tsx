@@ -123,7 +123,7 @@ export function Cabin({ v, settings, engineOn, showHeadliner = true }: { v: Vehi
 
       {/* center console */}
       <Box pos={[(dashRear + cab.hPoint[0]) / 2, (c.floorY + cab.hPoint[1]) / 2, 0]} size={[dashRear - cab.hPoint[0] + 0.1, cab.hPoint[1] - c.floorY, 0.22]} material={MAT.interior()} />
-      {sport && (
+      {v.drive.toLowerCase().includes('manual') && (
         <group position={[cab.hPoint[0] + 0.42, cab.hPoint[1], 0]}>
           <Cyl pos={[0, 0.1, 0]} radius={0.008} length={0.2} material={MAT.steel()} />
           <mesh position={[0, 0.21, 0]} material={MAT.blackPlastic()}>
@@ -180,7 +180,7 @@ export function Cabin({ v, settings, engineOn, showHeadliner = true }: { v: Vehi
       {/* pedals */}
       {pedal(0.12, 0.17, 0.12)}
       {pedal(-0.02, 0.22)}
-      {v.id === 'evoXFE' && pedal(-0.16, 0.22)}
+      {v.drive.toLowerCase().includes('manual') && pedal(-0.16, 0.22)}
     </group>
   );
 }

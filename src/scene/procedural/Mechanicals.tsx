@@ -15,35 +15,39 @@ function HalfShafts({ v }: { v: Vehicle }) {
   );
 }
 
-function EvoMechanicals({ v }: { v: Vehicle }) {
+function TransverseMechanicals({ v }: { v: Vehicle }) {
   const e = v.anchors.engine;
-  const t = v.anchors.turbo;
+  const t = v.anchors.turbo ?? ([e[0] + 0.32, e[1] - 0.06, e[2] + 0.14] as const);
   const tr = v.anchors.transmission;
   const wb = v.dims.wheelbase / 2;
+  const nose = Math.max(...v.body.lowerTop.map((p) => p[0]));
+  const awd = v.drivenAxles !== 'fwd';
+  const stripe = v.id === 'evoXFE' ? '#c3121c' : '#2b2c30';
   return (
     <group>
       <Box pos={e} size={[0.42, 0.46, 0.6]} material={MAT.castIron()} />
       <Box pos={[e[0] - 0.02, e[1] + 0.26, e[2]]} size={[0.26, 0.07, 0.56]} material={colorMat('#2b2c30', 0.5, 0.5)} />
-      <Box pos={[e[0] - 0.02, e[1] + 0.3, e[2]]} size={[0.06, 0.012, 0.4]} material={colorMat('#c3121c', 0.5, 0.3)} />
+      <Box pos={[e[0] - 0.02, e[1] + 0.3, e[2]]} size={[0.06, 0.012, 0.4]} material={colorMat(stripe, 0.5, 0.3)} />
       <Box pos={[e[0] + 0.25, e[1] - 0.02, e[2] + 0.05]} size={[0.1, 0.12, 0.42]} material={MAT.castIron()} />
-      {/* turbo: turbine + compressor housings */}
-      <Cyl pos={t} radius={0.08} length={0.09} axis="z" material={MAT.castIron()} />
+      <Cyl pos={[t[0], t[1], t[2]]} radius={0.08} length={0.09} axis="z" material={MAT.castIron()} />
       <Cyl pos={[t[0], t[1] + 0.03, t[2] - 0.1]} radius={0.085} length={0.08} axis="z" material={MAT.aluminum()} />
-      {/* intercooler, radiator, IC piping */}
-      <Box pos={[2.18, 0.44, 0]} size={[0.08, 0.28, 1.25]} material={MAT.aluminum()} />
-      <Box pos={[2.05, 0.6, 0]} size={[0.05, 0.4, 0.72]} material={MAT.blackPlastic()} />
-      <Pipe points={[[t[0], t[1] + 0.06, t[2] - 0.14], [1.9, 0.5, 0.3], [2.14, 0.44, 0.55]]} radius={0.03} material={MAT.aluminum()} />
-      <Pipe points={[[2.14, 0.44, -0.55], [1.85, 0.62, -0.35], [e[0] + 0.05, e[1] + 0.25, -0.2]]} radius={0.03} material={MAT.aluminum()} />
-      {/* transmission, transfer, driveline */}
+      <Box pos={[nose - 0.08, 0.42, 0]} size={[0.08, 0.28, Math.min(1.25, v.dims.width - 0.5)]} material={MAT.aluminum()} />
+      <Box pos={[nose - 0.2, 0.58, 0]} size={[0.05, 0.36, 0.7]} material={MAT.blackPlastic()} />
+      <Pipe points={[[t[0], t[1] + 0.06, t[2] - 0.14], [nose - 0.28, 0.48, 0.28], [nose - 0.1, 0.42, 0.5]]} radius={0.03} material={MAT.aluminum()} />
+      <Pipe points={[[nose - 0.1, 0.42, -0.5], [nose - 0.4, 0.58, -0.32], [e[0] + 0.05, e[1] + 0.25, -0.2]]} radius={0.03} material={MAT.aluminum()} />
       <Box pos={tr} size={[0.36, 0.34, 0.34]} material={MAT.aluminum()} />
-      <Box pos={[1.12, 0.34, -0.05]} size={[0.2, 0.18, 0.2]} material={MAT.aluminum()} />
-      <Pipe points={[[1.05, 0.32, -0.05], [0, 0.3, 0], [-wb + 0.15, 0.32, 0]]} radius={0.035} material={MAT.steel()} />
-      <Box pos={[-wb, 0.33, 0]} size={[0.26, 0.22, 0.3]} material={MAT.aluminum()} />
+      {awd && (
+        <>
+          <Box pos={[tr[0] - 0.18, 0.34, -0.05]} size={[0.2, 0.18, 0.2]} material={MAT.aluminum()} />
+          <Pipe points={[[tr[0] - 0.25, 0.32, -0.05], [0, 0.3, 0], [-wb + 0.15, 0.32, 0]]} radius={0.035} material={MAT.steel()} />
+          <Box pos={[-wb, 0.33, 0]} size={[0.26, 0.22, 0.3]} material={MAT.aluminum()} />
+        </>
+      )}
+      {!awd && <Cyl pos={[-wb, stockTireDiameter(v) / 2, 0]} radius={0.03} length={v.dims.trackRear - 0.2} axis="z" material={MAT.steel()} />}
       <HalfShafts v={v} />
-      <Cyl pos={[1.12, 0.42, 0]} radius={0.025} length={0.9} axis="z" material={MAT.steel()} />
-      <Box pos={[-0.95, 0.3, 0]} size={[0.6, 0.2, 1.0]} material={MAT.blackPlastic()} />
-      <Box pos={[wb, 0.22, 0]} size={[0.5, 0.05, 1.1]} material={MAT.steel()} />
-      <Box pos={[-wb, 0.24, 0]} size={[0.45, 0.05, 1.1]} material={MAT.steel()} />
+      <Box pos={[-0.7, 0.28, 0]} size={[0.55, 0.18, 0.9]} material={MAT.blackPlastic()} />
+      <Box pos={[wb, 0.2, 0]} size={[0.46, 0.05, Math.min(1.1, v.dims.width - 0.6)]} material={MAT.steel()} />
+      <Box pos={[-wb, 0.22, 0]} size={[0.42, 0.05, Math.min(1.1, v.dims.width - 0.6)]} material={MAT.steel()} />
     </group>
   );
 }
@@ -90,36 +94,11 @@ function TruckMechanicals({ v }: { v: Vehicle }) {
   );
 }
 
-function BoxerMechanicals({ v }: { v: Vehicle }) {
-  const e = v.anchors.engine;
-  const wb = v.dims.wheelbase / 2;
-  return (
-    <group>
-      <Box pos={e} size={[0.42, 0.3, 0.42]} material={MAT.castIron()} />
-      {[-1, 1].map((s) => (
-        <Box key={s} pos={[e[0], e[1], s * 0.33]} size={[0.38, 0.24, 0.2]} material={colorMat('#2b2c30', 0.5, 0.5)} />
-      ))}
-      <Cyl pos={[e[0] + 0.28, e[1] - 0.12, 0.08]} radius={0.07} length={0.08} axis="z" material={MAT.castIron()} />
-      <Box pos={[e[0] - 0.05, e[1] + 0.22, 0]} size={[0.3, 0.06, 0.55]} material={MAT.aluminum()} />
-      <Box pos={[2.15, 0.65, 0]} size={[0.05, 0.45, 0.75]} material={MAT.blackPlastic()} />
-      <mesh position={[0.93, 0.48, 0]} rotation={[0, 0, Math.PI / 2]} material={MAT.aluminum()}>
-        <cylinderGeometry args={[0.18, 0.12, 0.7, 20]} />
-      </mesh>
-      <Pipe points={[[0.55, 0.4, 0], [-0.3, 0.37, 0], [-wb + 0.12, 0.37, 0]]} radius={0.035} material={MAT.steel()} />
-      <Box pos={[-wb, 0.36, 0]} size={[0.25, 0.2, 0.28]} material={MAT.aluminum()} />
-      <HalfShafts v={v} />
-      <Box pos={[-0.9, 0.38, 0]} size={[0.6, 0.18, 1.0]} material={MAT.blackPlastic()} />
-    </group>
-  );
-}
-
 export function Mechanicals({ v }: { v: Vehicle }) {
   switch (v.mechanicalLayout) {
     case 'transverseI4':
-      return <EvoMechanicals v={v} />;
+      return <TransverseMechanicals v={v} />;
     case 'longitudinalV':
       return <TruckMechanicals v={v} />;
-    case 'longitudinalBoxer':
-      return <BoxerMechanicals v={v} />;
   }
 }

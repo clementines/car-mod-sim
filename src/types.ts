@@ -5,8 +5,8 @@
 export type Vec2 = [number, number];
 export type Vec3 = [number, number, number];
 
-export type VehicleId = 'evoXFE' | 'f150Stx' | 'outbackWilderness';
-export type BodyStyle = 'sedan' | 'truck' | 'wagon';
+export type VehicleId = 'evoXFE' | 'f150Stx' | 'golfTdi';
+export type BodyStyle = 'sedan' | 'truck' | 'wagon' | 'hatch';
 export type DataSource = 'manufacturer' | 'estimate';
 
 export interface Dimensions {
@@ -42,7 +42,7 @@ export interface BodyProfile {
   /** Rear edge of the passenger cabin (used for interior cutaways). */
   cabinRearX: number;
   archRadius: number;
-  /** Lower body black cladding height (Outback Wilderness). */
+  /** Lower body cladding height, when a vehicle has it. */
   claddingHeight?: number;
   roofColorDefault?: string;
   bed?: {
@@ -69,7 +69,7 @@ export interface TireSpec {
 export interface EngineProfile {
   id: string;
   name: string;
-  layout: 'I4' | 'V6' | 'V8' | 'Boxer4';
+  layout: 'I4' | 'V6' | 'V8';
   cylinders: number;
   displacementL: number;
   hp: number;
@@ -78,6 +78,8 @@ export interface EngineProfile {
   /** Firing order expressed as bank index (0/1) per firing event, for exhaust character. */
   bankPattern: number[];
   turbo: boolean;
+  /** Compression-ignition idle: lower, clattery pulses in the synth. */
+  diesel?: boolean;
   source: DataSource;
 }
 
@@ -145,7 +147,9 @@ export interface Vehicle {
   paints: PaintOption[];
   defaultPaint: PaintState;
   stockClutchCapacityLbFt?: number;
-  mechanicalLayout: 'transverseI4' | 'longitudinalV' | 'longitudinalBoxer';
+  mechanicalLayout: 'transverseI4' | 'longitudinalV';
+  /** Driven axles. FWD cars omit the rear differential and driveshaft in the X-ray view. */
+  drivenAxles: 'fwd' | 'awd' | '4wd';
   notes: string[];
 }
 
