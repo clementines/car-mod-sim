@@ -15,6 +15,7 @@ import type { PartCtx } from './partMeshes/types';
 import { paintParams } from './materials';
 import { Manikin, Sightlines } from '../ergo/Manikin';
 import { useErgoResult } from '../ergo/useErgo';
+import { LaborViews } from './LaborViews';
 
 export const XRAY_VIEWS: ViewId[] = ['engineBay', 'underbody', 'drivetrain'];
 
@@ -143,6 +144,8 @@ export function CarModel() {
   const settings = useStore((s) => s.ergo[s.vehicleId]);
   const showSightlines = useStore((s) => s.showSightlines);
   const category = useStore((s) => s.category);
+  const selectedPartId = useStore((s) => s.selectedPartId);
+  const laborMode = useStore((s) => s.laborMode);
   const ergo = useErgoResult();
 
   const baseVehicle = VEHICLES[vehicleId];
@@ -152,7 +155,8 @@ export function CarModel() {
   const glbUrl = useGlbUrl(vehicleId);
 
   const { y: yOff, pitch, ws } = bodyOffset(v, build);
-  const xray = XRAY_VIEWS.includes(view) || (mode === 'ergo' && view === 'ergoSide');
+  const laborCutaway = mode === 'garage' && !!selectedPartId && laborMode === 'cutaway';
+  const xray = XRAY_VIEWS.includes(view) || laborCutaway || (mode === 'ergo' && view === 'ergoSide');
   const cutaway = mode === 'ergo' || view === 'interior';
   const firstPerson = view === 'driverEye' || view === 'interior';
 
@@ -242,6 +246,7 @@ export function CarModel() {
         )),
       )}
       {neon && view !== 'underbody' && <NeonGlow v={v} color={neon} />}
+      {mode === 'garage' && selectedPartId && <LaborViews v={v} />}
     </group>
   );
 }

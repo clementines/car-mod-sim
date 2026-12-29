@@ -4,6 +4,7 @@ import { useStore } from './store';
 import { TopBar } from './ui/TopBar';
 import { ModMenu } from './ui/ModMenu';
 import { StatsPanel } from './ui/StatsPanel';
+import { LaborPanel } from './ui/LaborPanel';
 import { BuildManager, ViewBar } from './ui/ViewBar';
 import { ErgoControls, ErgoMetrics } from './ui/ErgoPanel';
 import { EngineAudio } from './audio/EngineAudio';
@@ -32,6 +33,7 @@ export default function App() {
             <>
               <ModMenu />
               <StatsPanel />
+              <LaborPanel />
             </>
           ) : (
             <>

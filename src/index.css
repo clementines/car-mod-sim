@@ -336,6 +336,137 @@ button:disabled {
   box-shadow: inset 3px 0 0 var(--lime);
 }
 
+.part-tile.selected {
+  border-color: var(--cyan);
+  box-shadow: inset 3px 0 0 var(--cyan);
+}
+
+.part-select {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.part-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.part-action-btn {
+  background: rgba(0, 229, 255, 0.12);
+  border: 1px solid var(--line);
+  padding: 3px 8px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.labor-panel {
+  position: absolute;
+  left: 380px;
+  right: 380px;
+  bottom: 64px;
+  max-height: 28vh;
+  overflow: auto;
+  pointer-events: auto;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 10px 12px;
+  z-index: 3;
+}
+
+.labor-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+
+.labor-kicker {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.labor-close,
+.labor-modes button {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.labor-modes {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.labor-modes button.on {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+
+.labor-panel h4 {
+  margin: 10px 0 4px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.labor-lines {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+
+.labor-source {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  color: var(--muted);
+  font-size: 11px;
+  margin: 2px 0 6px;
+}
+
+.labor-source a {
+  color: var(--cyan);
+}
+
+.labor-note,
+.labor-assembly,
+.labor-time {
+  font-size: 12px;
+  color: #c5d4de;
+}
+
+.labor-callout {
+  min-width: 28px;
+  max-width: 180px;
+  background: rgba(6, 10, 16, 0.88);
+  border: 1px solid var(--line);
+  color: #e8f4fa;
+  padding: 4px 6px;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+.labor-callout b {
+  color: var(--lime);
+  margin-right: 6px;
+}
+
+.labor-callout.warn {
+  color: var(--fair);
+}
+
 .part-head {
   display: flex;
   justify-content: space-between;

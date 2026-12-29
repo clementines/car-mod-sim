@@ -10,7 +10,7 @@ A browser garage for three specific vehicles:
 
 Two modes:
 
-- **Garage** — install parts by category, change paint / wheels / tires / ride height / tint / lighting / aero, and inspect the result from showroom, wheel, engine bay, underbody and drivetrain X-ray cameras. Stats (power, torque, weight, clutch capacity, ground clearance, tire size) and a fitment / compatibility checker update live.
+- **Garage** — click a part to select it and open its exploded and cutaway labor views; Install and Remove are separate buttons. Change paint / wheels / tires / ride height / tint / lighting / aero, and inspect the result from showroom, wheel, engine bay, underbody and drivetrain X-ray cameras. Stats (power, torque, weight, clutch capacity, ground clearance, tire size) and a fitment / compatibility checker update live.
 - **Ergo Lab** — adjust seat track, seat height, cushion tilt, recline, steering wheel tilt and telescope (and pedal extenders when "unlock ranges" is on) for a driver of any stature, and see posture angles, headroom, knee clearance, sightlines over the hood and to signals, cluster visibility through the wheel and pillar-gauge glance angle, scored against published comfort ranges. Auto-fit finds the best settings; "Compare all 3" puts the same driver in every vehicle.
 
 **Engine Start** plays a procedural idle for the selected engine (starter, firing-order pulse train, intake, turbo whistle, boost-solenoid tick); exhaust, intake and boost-control parts change the sound. **Rev** blips the throttle.
@@ -61,6 +61,17 @@ All of these are installable from the menus (or at once with "Install all build-
 
 The compatibility checker knows how these interact: the downpipe / test pipe chain must mate, the wideband needs the extra bung, the gauges need the pod, the 3-port EBCS vents into the intake's port, the 3" intake wants the 3" inlet, the clutch must hold the engine's torque, and bolt-ons without a tune only deliver part of their gain.
 
+## Labor views
+
+Selecting a catalog part opens two garage drawings and a labor panel:
+
+- **Exploded** separates sourced assembly pieces along the removal axis and numbers them in the public removal order. When that order is not on a matching public page, the part is shown with **Order unavailable**.
+- **Cutaway** uses the X-ray cameras and marks the access path named by the source. Clutch, cat-back, diesel particulate filter, and wheel jobs use different access drawings.
+
+The panel lists assembly, access parts, removal, installation, fasteners, one-time hardware, fluids, tools, and labor time. Each cited line carries its source title, URL, and the vehicle configuration printed on that page. Anything a matching public page does not support for this vehicle is marked **unavailable**. Steps, fasteners, tools, and hours come only from publicly posted repair pages and labor listings. Paint is not a catalog part.
+
+Sourced records currently cover the Evo X factory clutch (Group 21B removal order; Open Labor Project 7.5 hr book-style estimate for 2010–2015 Lancer Evolution 2.0L I4 Turbo 4B11T AWD), the Golf TDI factory clutch and cat-back, the Golf particulate-filter assembly as workshop removal and installation of that assembly (VW bulletin 26741931, 330 TU for 2010–2014 Golf CJAA), F-150 wheel-nut torque from the Ford Performance W7 sheet, and F-150 tire mount and balance at 0.9 hr on the 2026 2.7L labor page. The Golf filter records describe filter-assembly service. Other parts, including aftermarket clutches and the Tomei muffler, stay unavailable until a matching public page is found.
+
 ## Golf TDI mods
 
 These are installable from the Golf menus:
@@ -77,6 +88,7 @@ These are installable from the Golf menus:
 - **Power / torque gains are estimates** (marked `EST.`) unless the manufacturer publishes a figure. Real results depend on the tune, fuel and dyno. The Tomei muffler's 34.5 lb reduction is Tomei's published figure. The Golf DPF delete gains stay estimates.
 - **Ergonomics** use anthropometric segment ratios scaled by stature and a 2D two-bone IK model of the driver. Cabin hard points (H-point, heel point, wheel center, cluster, headliner) are estimated from published headroom / legroom figures, and adjustment ranges are estimates for each vehicle. Comfort ranges follow published preferred-driving-posture studies (Porter & Gyi; Hanson et al.). Treat the scores as comparative, not as a substitute for sitting in the car.
 - **Engine sound is synthesized**, not recorded. It follows each engine's cylinder count, firing order and idle speed. The Golf TDI uses a lower, diesel idle.
+- **Labor views** cite public repair pages and labor listings and label each citation with that page's vehicle configuration. A page for a different body, transmission, or engine appears only in the unavailable note. Forum posts and shop quotes stay out of the procedure and hour fields. Golf filter labor is the VW bulletin figure of 330 TU for 2010–2014 Golf CJAA. Evo clutch labor is the Open Labor Project 7.5 hr book-style estimate. F-150 single-wheel hours stay unavailable.
 
 ## Dropping in real 3D models (.glb)
 
@@ -100,12 +112,13 @@ Node and material naming:
 
 ```
 src/
-  data/        vehicles, parts catalog, derived values, stats, compatibility rules
-  scene/       r3f garage, camera rig, procedural bodies / wheels / cabin, part meshes
-  ergo/        anthropometry, comfort ranges, kinematics, auto-fit, manikin, 2D side view
-  audio/       Web Audio engine synth
-  ui/          HUD panels (menu, paint, stats, ergo, compare, builds)
-scripts/       ergo-check.ts (headless metrics dump)
+  data/          vehicles, parts catalog, derived values, stats, compatibility rules
+  data/service/  sourced install / removal procedures and labor times
+  scene/         r3f garage, camera rig, procedural bodies / wheels / cabin, part meshes, labor views
+  ergo/          anthropometry, comfort ranges, kinematics, auto-fit, manikin, 2D side view
+  audio/         Web Audio engine synth
+  ui/            HUD panels (menu, paint, stats, labor, ergo, compare, builds)
+scripts/         ergo-check.ts (headless metrics dump)
 ```
 
 Stack: Vite, React 19, TypeScript, three.js with @react-three/fiber and drei, zustand.

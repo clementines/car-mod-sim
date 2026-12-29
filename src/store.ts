@@ -1,5 +1,6 @@
 import { create } from 'zustand';
-import type { AppMode, Build, DriverState, ErgoSettings, PaintState, PartCategory, VehicleId, ViewId } from './types';
+import type { AppMode, Build, DriverState, ErgoSettings, LaborMode, PaintState, PartCategory, VehicleId, ViewId } from './types';
+import { procedureFor } from './data/service/procedures';
 import { VEHICLES } from './data/vehicles';
 import { getPart } from './data/parts';
 
@@ -19,6 +20,8 @@ interface State {
   mode: AppMode;
   view: ViewId;
   category: MenuCategory;
+  selectedPartId: string | null;
+  laborMode: LaborMode;
   turntable: boolean;
   unlockRanges: boolean;
   showSightlines: boolean;
@@ -29,6 +32,8 @@ interface State {
   setMode: (m: AppMode) => void;
   setView: (v: ViewId) => void;
   setCategory: (c: MenuCategory) => void;
+  selectPart: (partId: string | null) => void;
+  setLaborMode: (mode: LaborMode) => void;
   installPart: (partId: string) => void;
   removeSlot: (slot: string) => void;
   resetBuild: () => void;
@@ -133,16 +138,32 @@ export const useStore = create<State>((set, get) => ({
   mode: 'garage',
   view: 'front34',
   category: null,
+  selectedPartId: null,
+  laborMode: 'cutaway',
   turntable: true,
   unlockRanges: false,
   showSightlines: true,
   engineOn: false,
   saved: loadJson<SavedBuild[]>(LS_SAVED, []).filter((s) => s.build && VEHICLES[s.build.vehicleId]),
 
-  setVehicle: (id) => set({ vehicleId: id, engineOn: false }),
-  setMode: (m) => set({ mode: m, view: m === 'ergo' ? 'ergoSide' : 'front34', category: null }),
+  setVehicle: (id) => set({ vehicleId: id, engineOn: false, selectedPartId: null, laborMode: 'cutaway' }),
+  setMode: (m) => set({ mode: m, view: m === 'ergo' ? 'ergoSide' : 'front34', category: null, selectedPartId: null }),
   setView: (v) => set({ view: v }),
-  setCategory: (c) => set({ category: c }),
+  setCategory: (c) => set({ category: c, selectedPartId: null }),
+  selectPart: (partId) => {
+    if (!partId) {
+      set({ selectedPartId: null });
+      return;
+    }
+    const { vehicleId } = get();
+    const proc = procedureFor(vehicleId, partId);
+    set({ selectedPartId: partId, laborMode: 'cutaway', view: proc?.view ?? get().view });
+  },
+  setLaborMode: (laborMode) => {
+    const { vehicleId, selectedPartId } = get();
+    const proc = selectedPartId ? procedureFor(vehicleId, selectedPartId) : undefined;
+    set({ laborMode, view: proc?.view ?? get().view });
+  },
   installPart: (partId) => {
     const p = getPart(partId);
     const { vehicleId, builds } = get();

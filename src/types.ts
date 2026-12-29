@@ -249,6 +249,52 @@ export type ViewId =
 
 export type AppMode = 'garage' | 'ergo';
 
+export type LaborMode = 'exploded' | 'cutaway';
+
+export type AccessView = 'clutch' | 'catback' | 'filter' | 'wheel' | 'engine' | 'suspension' | 'body' | 'cabin' | 'lighting' | 'glass';
+
+export interface ProcedureSource {
+  title: string;
+  url: string;
+  configuration: string;
+}
+
+/** A cited line, or the word unavailable when no matching public page supports it. */
+export interface CitedLine {
+  text: string;
+  source?: ProcedureSource;
+}
+
+export interface LaborTime {
+  operation: string;
+  time: string;
+  label?: string;
+  source: ProcedureSource;
+}
+
+export interface ServiceProcedure {
+  vehicleId: VehicleId;
+  partId: string;
+  assembly: CitedLine;
+  accessView: AccessView;
+  view: ViewId;
+  removalAxis: Vec3;
+  /** Pieces in the sourced removal order. Empty when the order is unavailable. */
+  pieces: { callout: number; name: string }[];
+  orderAvailable: boolean;
+  /** Parts named by the source that stay on the vehicle and define the access path. */
+  accessParts: CitedLine[];
+  removal: CitedLine[];
+  installation: CitedLine[];
+  fasteners: CitedLine[];
+  oneTime: CitedLine[];
+  fluids: CitedLine[];
+  tools: CitedLine[];
+  labor: LaborTime | null;
+  sources: ProcedureSource[];
+  unavailableNote?: string;
+}
+
 export interface DriverState {
   preset: 'f05' | 'm50' | 'm95' | 'custom';
   statureM: number;

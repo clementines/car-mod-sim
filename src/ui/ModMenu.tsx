@@ -28,16 +28,14 @@ function statLine(p: Part) {
   return bits.length ? bits.join(' · ') : null;
 }
 
-function PartTile({ p, installed }: { p: Part; installed: boolean }) {
+function PartTile({ p, installed, selected }: { p: Part; installed: boolean; selected: boolean }) {
   const installPart = useStore((s) => s.installPart);
   const removeSlot = useStore((s) => s.removeSlot);
+  const selectPart = useStore((s) => s.selectPart);
   const stats = statLine(p);
-  const onClick = () => {
-    if (installed && !p.stock) removeSlot(p.slot);
-    else if (!installed) installPart(p.id);
-  };
   return (
-    <button className={`part-tile ${installed ? 'installed' : ''}`} onClick={onClick}>
+    <div className={`part-tile ${installed ? 'installed' : ''} ${selected ? 'selected' : ''}`}>
+      <button className="part-select" onClick={() => selectPart(p.id)}>
       <div className="part-head">
         {p.partNumber && <span className="pn">{p.partNumber}</span>}
         <span className="badges">
@@ -60,8 +58,22 @@ function PartTile({ p, installed }: { p: Part; installed: boolean }) {
           ))}
         </ul>
       )}
-      <div className="part-action">{installed ? (p.stock ? 'Equipped' : 'Installed · click to remove') : 'Install'}</div>
-    </button>
+      </button>
+      <div className="part-actions">
+        {!installed && (
+          <button className="part-action-btn" onClick={() => installPart(p.id)}>
+            Install
+          </button>
+        )}
+        {installed && !p.stock && (
+          <button className="part-action-btn" onClick={() => removeSlot(p.slot)}>
+            Remove
+          </button>
+        )}
+        {installed && p.stock && <span className="part-action">Equipped</span>}
+        {installed && !p.stock && <span className="part-action">Installed</span>}
+      </div>
+    </div>
   );
 }
 
@@ -69,6 +81,7 @@ export function ModMenu() {
   const v = useVehicle();
   const build = useBuild();
   const category = useStore((s) => s.category);
+  const selectedPartId = useStore((s) => s.selectedPartId);
   const setCategory = useStore((s) => s.setCategory);
   const setView = useStore((s) => s.setView);
   const installPart = useStore((s) => s.installPart);
@@ -127,7 +140,7 @@ export function ModMenu() {
                   {parts
                     .filter((p) => p.slot === slot)
                     .map((p) => (
-                      <PartTile key={p.id} p={p} installed={build.parts[slot] === p.id} />
+                      <PartTile key={p.id} p={p} installed={build.parts[slot] === p.id} selected={selectedPartId === p.id} />
                     ))}
                 </div>
               ))}
