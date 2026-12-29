@@ -293,6 +293,21 @@ export const evoBuildSheetParts: Part[] = [
     statsSource: 'estimate',
     visual: [{ kind: 'mesh', mesh: 'mudflaps', params: { color: '#0d0d0f', logo: 'RALLY ARMOR', logoColor: '#ffffff' } }],
   },
+  {
+    id: 'tomei-tb6090-mt02a',
+    brand: 'Tomei',
+    partNumber: 'TB6090-MT02A',
+    name: 'Expreme Ti full titanium muffler kit',
+    category: 'Exhaust',
+    slot: 'catback',
+    fits,
+    description: 'CZ4A Evo X kit, previously part number 440001. 80 mm main pipe, 152 mm silencer, and a 115 mm single tip. Tomei lists 9.8 lb against 44.3 lb for the steel OEM system. No power figure is published.',
+    stats: { weightLb: -34.5 },
+    statsSource: 'manufacturer',
+    exhaust: { inlet: 'evo-catback-flange', outlet: 'tips' },
+    sound: { exhaustLoudness: 0.7, exhaustBrightness: 0.55 },
+    visual: [{ kind: 'mesh', mesh: 'evoCatback', params: { kind: 'tomei' } }],
+  },
 ];
 
 /** Extra NFS-style options for the Evo (approximations / generic parts). */
@@ -323,21 +338,6 @@ export const evoExtraParts: Part[] = [
     exhaust: { inlet: 'evo-catback-flange', outlet: 'tips' },
     sound: { exhaustLoudness: 0.45, exhaustBrightness: 0.4 },
     visual: [{ kind: 'mesh', mesh: 'evoCatback', params: { kind: 'ti' } }],
-  },
-  {
-    id: 'tomei-tb6090-mt02a',
-    brand: 'Tomei',
-    partNumber: 'TB6090-MT02A',
-    name: 'Expreme Ti full titanium muffler kit',
-    category: 'Exhaust',
-    slot: 'catback',
-    fits,
-    description: 'CZ4A Evo X kit, previously part number 440001. 80 mm main pipe, 152 mm silencer, and a 115 mm single tip. Tomei lists 9.8 lb against 44.3 lb for the steel OEM system. No power figure is published.',
-    stats: { weightLb: -34.5 },
-    statsSource: 'manufacturer',
-    exhaust: { inlet: 'evo-catback-flange', outlet: 'tips' },
-    sound: { exhaustLoudness: 0.7, exhaustBrightness: 0.55 },
-    visual: [{ kind: 'mesh', mesh: 'evoCatback', params: { kind: 'tomei' } }],
   },
   {
     id: 'evo-rims-split5',

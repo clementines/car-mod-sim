@@ -57,16 +57,26 @@ All of these are installable from the menus (or at once with "Install all build-
 | AEM 30-4110 | AEM UEGO wideband AFR gauge (sensor shown in the test-pipe bung) | Wideband gauge |
 | AEM 30-4406 | AEM digital boost gauge | Boost gauge |
 | RAL MF10-UR-BLK/WH | Rally Armor UR mud flaps, black with white logo | Mud flaps |
+| TB6090-MT02A | Tomei Expreme Ti full titanium muffler kit (previously 440001). 80 mm main pipe, 152 mm silencer, 115 mm single tip, 34.5 lb lighter than the steel factory system. Tomei publishes no power figure. | Cat-back |
 
 The compatibility checker knows how these interact: the downpipe / test pipe chain must mate, the wideband needs the extra bung, the gauges need the pod, the 3-port EBCS vents into the intake's port, the 3" intake wants the 3" inlet, the clutch must hold the engine's torque, and bolt-ons without a tune only deliver part of their gain.
+
+## Golf TDI mods
+
+These are installable from the Golf menus:
+
+| Part | What it is | Slot |
+| --- | --- | --- |
+| DPF delete pipe | Straight pipe in place of the factory diesel particulate filter. Not emissions legal. Power and weight changes are estimates. | DPF |
+| K70468-HD-O | South Bend Stage 2 Daily clutch. Retailer listings rate it at 395 lb-ft and keep the dual-mass flywheel. | Clutch |
 
 ## Accuracy and approximations
 
 - **Bodies are procedural stand-ins** built at the real wheelbase, length, width, height, track and tire size. Shapes are simplified; they are not scanned or licensed models.
 - **Part geometry is approximate.** Positions, pipe routing and sizes are plausible, not measured from the parts.
-- **Power / torque gains are estimates** (marked `EST.`) unless the manufacturer publishes a figure. Real results depend on the tune, fuel and dyno.
+- **Power / torque gains are estimates** (marked `EST.`) unless the manufacturer publishes a figure. Real results depend on the tune, fuel and dyno. The Tomei muffler's 34.5 lb reduction is Tomei's published figure. The Golf DPF delete gains stay estimates.
 - **Ergonomics** use anthropometric segment ratios scaled by stature and a 2D two-bone IK model of the driver. Cabin hard points (H-point, heel point, wheel center, cluster, headliner) are estimated from published headroom / legroom figures, and adjustment ranges are estimates for each vehicle. Comfort ranges follow published preferred-driving-posture studies (Porter & Gyi; Hanson et al.). Treat the scores as comparative, not as a substitute for sitting in the car.
-- **Engine sound is synthesized**, not recorded. It follows each engine's cylinder count, firing order and idle speed.
+- **Engine sound is synthesized**, not recorded. It follows each engine's cylinder count, firing order and idle speed. The Golf TDI uses a lower, diesel idle.
 
 ## Dropping in real 3D models (.glb)
 
@@ -82,7 +92,7 @@ Node and material naming:
 | Name | Effect |
 | --- | --- |
 | `wheel_FL`, `wheel_FR`, `wheel_RL`, `wheel_RR` (any node starting `wheel_`) | Hidden; the simulator draws wheels and tires so rim / tire / lift mods work |
-| `anchor_<name>` (empty) | Overrides the part-mount anchor `<name>`, e.g. `anchor_engine`, `anchor_turbo`, `anchor_airbox`, `anchor_bcs`, `anchor_downpipeEnd`, `anchor_testPipeEnd`, `anchor_muffler`, `anchor_transmission`, `anchor_clutch`, `anchor_gaugePod`, `anchor_dashTop`, `anchor_spoiler`, `anchor_roof`, `anchor_exhaustStart`, `anchor_tailpipe`, `anchor_transferCase`, `anchor_bedCenter` |
+| `anchor_<name>` (empty) | Overrides the part-mount anchor `<name>`, e.g. `anchor_engine`, `anchor_turbo`, `anchor_airbox`, `anchor_bcs`, `anchor_downpipeEnd`, `anchor_testPipeEnd`, `anchor_muffler`, `anchor_transmission`, `anchor_clutch`, `anchor_gaugePod`, `anchor_dashTop`, `anchor_spoiler`, `anchor_roof`, `anchor_exhaustStart`, `anchor_dpf`, `anchor_dpfEnd`, `anchor_tailpipe`, `anchor_transferCase`, `anchor_bedCenter` |
 | material name containing `paint`, or node name starting `body` | Gets the selected paint color / finish |
 | material name containing `glass` | Gets the selected window tint opacity |
 
