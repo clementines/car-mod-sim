@@ -138,6 +138,21 @@ export function EvoCatback({ v, params }: PartMeshProps) {
       </group>
     );
   }
+  if (params.kind === 'tomei') {
+    const tipZ = 0.4;
+    return (
+      <group>
+        <Pipe points={pts} radius={0.04} material={MAT.titanium()} />
+        <Cyl pos={m} radius={0.076} length={0.52} axis="x" material={MAT.titanium()} />
+        {[-0.16, 0.16].map((dx) => (
+          <Cyl key={dx} pos={[m[0] + dx, m[1], m[2]]} radius={0.08} length={0.018} axis="x" material={MAT.steel()} />
+        ))}
+        <Pipe points={[[m[0] - 0.26, m[1], m[2]], [-2.12, 0.27, tipZ], [-2.26, 0.26, tipZ]]} radius={0.04} material={MAT.titanium()} />
+        <Cyl pos={[-2.28, 0.26, tipZ]} radius={0.0575} length={0.14} axis="x" material={MAT.titanium()} />
+        <Cyl pos={[-2.35, 0.26, tipZ]} radius={0.052} length={0.012} axis="x" material={colorMat('#3d6f9a', 0.22, 1)} />
+      </group>
+    );
+  }
   return (
     <group>
       <Pipe points={pts} radius={0.03} material={MAT.steel()} />
