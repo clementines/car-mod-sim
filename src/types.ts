@@ -243,6 +243,7 @@ export type ViewId =
   | 'engineBay'
   | 'underbody'
   | 'drivetrain'
+  | 'trunk'
   | 'interior'
   | 'ergoSide'
   | 'driverEye';
@@ -298,4 +299,6 @@ export interface ServiceProcedure {
 export interface DriverState {
   preset: 'f05' | 'm50' | 'm95' | 'custom';
   statureM: number;
+  /** 0 = average leg/torso ratios, 1 = long legs and a short torso. */
+  proportion: number;
 }

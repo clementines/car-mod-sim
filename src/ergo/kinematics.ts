@@ -92,9 +92,9 @@ export interface Posture {
   armReached: boolean;
 }
 
-export function solvePosture(v: Vehicle, s: ErgoSettings, stature: number): Posture {
+export function solvePosture(v: Vehicle, s: ErgoSettings, stature: number, proportion = 0): Posture {
   const c = v.cabin;
-  const a = anthro(stature);
+  const a = anthro(stature, proportion);
   const cab = resolveCabin(c, s);
   const dz = c.driverZ;
   const r = cab.recline * D2R;
@@ -184,8 +184,8 @@ export interface EvalOptions {
   gaugePos?: Vec3 | null;
 }
 
-export function evaluate(v: Vehicle, s: ErgoSettings, stature: number, opts: EvalOptions = {}): ErgoResult {
-  const P = solvePosture(v, s, stature);
+export function evaluate(v: Vehicle, s: ErgoSettings, stature: number, opts: EvalOptions = {}, proportion = 0): ErgoResult {
+  const P = solvePosture(v, s, stature, proportion);
   const cab = P.cabin;
   const c = v.cabin;
   const flags: string[] = [];

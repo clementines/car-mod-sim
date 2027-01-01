@@ -11,8 +11,8 @@ export function gaugePosFor(v: Vehicle, build: Build) {
   return gaugeMounts(v, !!build.parts.gaugePod).center;
 }
 
-export function evaluateFor(v: Vehicle, build: Build, s: ErgoSettings, stature: number) {
-  return evaluate(v, s, stature, { gaugePos: gaugePosFor(v, build) });
+export function evaluateFor(v: Vehicle, build: Build, s: ErgoSettings, stature: number, proportion = 0) {
+  return evaluate(v, s, stature, { gaugePos: gaugePosFor(v, build) }, proportion);
 }
 
 export function useErgoResult() {
@@ -20,5 +20,9 @@ export function useErgoResult() {
   const settings = useStore((s) => s.ergo[s.vehicleId]);
   const build = useStore((s) => s.builds[s.vehicleId]);
   const stature = useStore((s) => s.driver.statureM);
-  return useMemo(() => evaluateFor(VEHICLES[vehicleId], build, settings, stature), [vehicleId, build, settings, stature]);
+  const proportion = useStore((s) => s.driver.proportion);
+  return useMemo(
+    () => evaluateFor(VEHICLES[vehicleId], build, settings, stature, proportion),
+    [vehicleId, build, settings, stature, proportion],
+  );
 }

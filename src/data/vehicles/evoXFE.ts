@@ -124,6 +124,7 @@ export const evoXFE: Vehicle = {
     dashTop: [0.62, 0.99, -0.08],
     spoiler: [-1.85, 1.03, 0],
     roof: [-0.42, 1.475, 0],
+    battery: [-1.78, 0.6, 0.42],
   },
   defaultParts: {
     intake: 'evo-stock-intake',
@@ -157,6 +158,7 @@ export const evoXFE: Vehicle = {
   drivenAxles: 'awd',
   notes: [
     'Final Edition: black roof, dark BBS 18" wheels, 303 hp / 305 lb-ft (US rating).',
+    'The battery is in the trunk behind a panel (2015 Lancer Evolution owner’s manual, S65D26L). The passenger-side position is an estimate; the manual does not name the side.',
     'Stock clutch torque capacity is an estimate.',
   ],
 };

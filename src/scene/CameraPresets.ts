@@ -15,12 +15,13 @@ export const VIEW_LABELS: Record<ViewId, string> = {
   engineBay: 'Engine Bay',
   underbody: 'Underbody',
   drivetrain: 'Drivetrain X-ray',
+  trunk: 'Trunk',
   interior: 'Interior',
   ergoSide: 'Side Cutaway',
   driverEye: "Driver's Eye",
 };
 
-export const GARAGE_VIEWS: ViewId[] = ['front34', 'rear34', 'side', 'wheel', 'engineBay', 'underbody', 'drivetrain', 'interior'];
+export const GARAGE_VIEWS: ViewId[] = ['front34', 'rear34', 'side', 'wheel', 'engineBay', 'underbody', 'drivetrain', 'trunk', 'interior'];
 export const ERGO_VIEWS: ViewId[] = ['ergoSide', 'driverEye'];
 
 export function getPreset(view: ViewId, v: Vehicle, eye: Vec3, yOff: number): CameraPreset {
@@ -44,6 +45,10 @@ export function getPreset(view: ViewId, v: Vehicle, eye: Vec3, yOff: number): Ca
       return { pos: [L * 0.45, 0.3, -L * 0.95], target: [0, 1.65, 0], fov: 50, firstPerson: false };
     case 'drivetrain':
       return { pos: [-L * 0.3, L * 1.7 + yOff, -0.25], target: [0.1, 0.4 + yOff, 0], fov: 40, firstPerson: false };
+    case 'trunk': {
+      const focus: Vec3 = v.anchors.battery ?? (v.anchors.bedCenter ? [v.anchors.bedCenter[0], v.anchors.bedCenter[1], 0] : [v.body.cabinRearX - 0.35, v.body.beltHeight - 0.25, 0]);
+      return { pos: [focus[0] - 1.35, focus[1] + 0.85 + yOff, focus[2] + 1.15], target: [focus[0], focus[1] + yOff, focus[2]], fov: 42, firstPerson: false };
+    }
     case 'interior':
     case 'driverEye':
       return fp([0.3, -0.06, 0.04]);

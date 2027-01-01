@@ -17,7 +17,7 @@ import { Manikin, Sightlines } from '../ergo/Manikin';
 import { useErgoResult } from '../ergo/useErgo';
 import { LaborViews } from './LaborViews';
 
-export const XRAY_VIEWS: ViewId[] = ['engineBay', 'underbody', 'drivetrain'];
+export const XRAY_VIEWS: ViewId[] = ['engineBay', 'underbody', 'drivetrain', 'trunk'];
 
 export function bodyOffset(v: Vehicle, build: Build) {
   const ws = wheelSetup(v, build);

@@ -7,7 +7,7 @@ function steps([lo, hi]: [number, number], n: number): number[] {
 }
 
 /** Coarse grid search over the adjustable ranges for the best comfort score. */
-export function autoFit(v: Vehicle, stature: number, ranges: ErgoRanges, base: ErgoSettings, opts: EvalOptions = {}): ErgoSettings {
+export function autoFit(v: Vehicle, stature: number, ranges: ErgoRanges, base: ErgoSettings, opts: EvalOptions = {}, proportion = 0): ErgoSettings {
   let best = base;
   let bestVal = -Infinity;
   for (const seatTrack of steps(ranges.seatTrack, 9))
@@ -17,7 +17,7 @@ export function autoFit(v: Vehicle, stature: number, ranges: ErgoRanges, base: E
           for (const wheelTelescope of steps(ranges.wheelTelescope, 4))
             for (const cushionTilt of steps(ranges.cushionTilt, 3)) {
               const s: ErgoSettings = { ...base, seatTrack, seatHeight, recline, wheelTilt, wheelTelescope, cushionTilt };
-              const r = evaluate(v, s, stature, opts);
+              const r = evaluate(v, s, stature, opts, proportion);
               const val = r.score + r.fit * 10;
               if (val > bestVal) {
                 bestVal = val;

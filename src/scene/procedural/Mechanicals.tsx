@@ -48,6 +48,19 @@ function TransverseMechanicals({ v }: { v: Vehicle }) {
       <Box pos={[-0.7, 0.28, 0]} size={[0.55, 0.18, 0.9]} material={MAT.blackPlastic()} />
       <Box pos={[wb, 0.2, 0]} size={[0.46, 0.05, Math.min(1.1, v.dims.width - 0.6)]} material={MAT.steel()} />
       <Box pos={[-wb, 0.22, 0]} size={[0.42, 0.05, Math.min(1.1, v.dims.width - 0.6)]} material={MAT.steel()} />
+      {v.id === 'evoXFE' && v.anchors.battery && <EvoBattery pos={v.anchors.battery} />}
+    </group>
+  );
+}
+
+/** Approximate S65D26L case in the trunk. Size and passenger-side placement are estimates. */
+function EvoBattery({ pos }: { pos: [number, number, number] }) {
+  return (
+    <group>
+      <Box pos={pos} size={[0.26, 0.2, 0.17]} material={colorMat('#1a1c20', 0.55, 0.15)} />
+      <Box pos={[pos[0], pos[1] + 0.11, pos[2]]} size={[0.25, 0.025, 0.16]} material={colorMat('#c5c8cc', 0.45, 0.2)} />
+      <Cyl pos={[pos[0] + 0.08, pos[1] + 0.14, pos[2] - 0.045]} radius={0.012} length={0.03} material={MAT.steel()} />
+      <Cyl pos={[pos[0] + 0.08, pos[1] + 0.14, pos[2] + 0.045]} radius={0.012} length={0.03} material={colorMat('#b42318', 0.4, 0.3)} />
     </group>
   );
 }

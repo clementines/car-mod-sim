@@ -3,6 +3,7 @@ import type { AppMode, Build, DriverState, ErgoSettings, LaborMode, PaintState, 
 import { procedureFor } from './data/service/procedures';
 import { VEHICLES } from './data/vehicles';
 import { getPart } from './data/parts';
+import { clampProportion } from './ergo/anthropometry';
 
 export type MenuCategory = PartCategory | 'Paint' | null;
 
@@ -109,14 +110,19 @@ const initial = (() => {
     null,
   );
   let vehicleId: VehicleId = 'evoXFE';
-  let driver: DriverState = { preset: 'm50', statureM: 1.755 };
+  let driver: DriverState = { preset: 'm50', statureM: 1.755, proportion: 0 };
   if (stored) {
     for (const id of Object.keys(builds) as VehicleId[]) {
       if (stored.builds?.[id]) builds[id] = sanitize(stored.builds[id]);
       if (stored.ergo?.[id]) ergo[id] = { ...ergo[id], ...stored.ergo[id] };
     }
     if (stored.vehicleId && VEHICLES[stored.vehicleId]) vehicleId = stored.vehicleId;
-    if (stored.driver) driver = stored.driver;
+    if (stored.driver) {
+      driver = {
+        ...stored.driver,
+        proportion: clampProportion(stored.driver.proportion),
+      };
+    }
   }
   const hash = location.hash.match(/build=([^&]+)/);
   if (hash) {

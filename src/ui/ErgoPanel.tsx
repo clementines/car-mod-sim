@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { ErgoRanges, ErgoSettings } from '../types';
 import { useBuild, useStore, useVehicle } from '../store';
-import { DRIVER_PRESETS, formatStature } from '../ergo/anthropometry';
+import { DRIVER_PRESETS, anthro, formatProportion, formatSegmentCm, formatStature } from '../ergo/anthropometry';
 import { autoFit } from '../ergo/autofit';
 import { gaugePosFor, useErgoResult } from '../ergo/useErgo';
 import { SideViewSvg } from '../ergo/SideViewSvg';
@@ -50,11 +50,12 @@ export function ErgoControls() {
   const setShowSightlines = useStore((s) => s.setShowSightlines);
   const ranges = effectiveRanges(v.cabin.ranges, unlock);
   const [busy, setBusy] = useState(false);
+  const segments = anthro(driver.statureM, driver.proportion);
 
   const fit = () => {
     setBusy(true);
     setTimeout(() => {
-      setErgo(autoFit(v, driver.statureM, ranges, settings, { gaugePos: gaugePosFor(v, build) }));
+      setErgo(autoFit(v, driver.statureM, ranges, settings, { gaugePos: gaugePosFor(v, build) }, driver.proportion));
       setBusy(false);
     }, 10);
   };
@@ -64,7 +65,7 @@ export function ErgoControls() {
       <h3>Driver</h3>
       <div className="seg wrap">
         {DRIVER_PRESETS.map((p) => (
-          <button key={p.id} className={driver.preset === p.id ? 'active' : ''} onClick={() => setDriver({ preset: p.id, statureM: p.statureM })}>
+          <button key={p.id} className={driver.preset === p.id ? 'active' : ''} onClick={() => setDriver({ preset: p.id, statureM: p.statureM, proportion: 0 })}>
             {p.label}
           </button>
         ))}
@@ -82,6 +83,22 @@ export function ErgoControls() {
           onChange={(e) => setDriver({ preset: 'custom', statureM: Number(e.target.value) })}
         />
       </label>
+      <label className="slider">
+        <span>
+          Leg / torso <b>{formatProportion(driver.proportion)}</b>
+        </span>
+        <input
+          type="range"
+          min={0}
+          max={1}
+          step={0.01}
+          value={driver.proportion}
+          onChange={(e) => setDriver({ preset: 'custom', proportion: Number(e.target.value) })}
+        />
+      </label>
+      <p className="footnote">
+        Thigh {formatSegmentCm(segments.thigh)} · shank {formatSegmentCm(segments.shank)} · trunk {formatSegmentCm(segments.trunk)}. The leg / torso transfer is an estimate: stature stays fixed while length moves from the trunk onto the legs.
+      </p>
 
       <h3>Seat &amp; controls</h3>
       {SLIDERS.map(({ key, label, unit, hint }) => {
@@ -115,7 +132,7 @@ export function ErgoControls() {
         <button onClick={resetErgo}>Reset</button>
       </div>
       <p className="footnote">
-        Adjustment ranges are {v.cabin.rangesSource === 'estimate' ? 'estimates' : 'manufacturer values'} for this vehicle; cabin geometry approximates published headroom and legroom.
+        Adjustment ranges are {v.cabin.rangesSource === 'estimate' ? 'estimates' : 'manufacturer values'} for this vehicle; cabin geometry approximates published headroom and legroom. Joint-angle comfort ranges stay the same when leg / torso proportion changes.
       </p>
     </aside>
   );

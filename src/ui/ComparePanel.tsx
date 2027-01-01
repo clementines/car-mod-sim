@@ -5,7 +5,7 @@ import { VEHICLES, VEHICLE_ORDER } from '../data/vehicles';
 import { evaluateFor, gaugePosFor } from '../ergo/useErgo';
 import { autoFit } from '../ergo/autofit';
 import { SideViewSvg } from '../ergo/SideViewSvg';
-import { formatStature } from '../ergo/anthropometry';
+import { formatProportion, formatStature } from '../ergo/anthropometry';
 import { COMFORT } from '../ergo/comfortRanges';
 import { effectiveRanges } from './ErgoPanel';
 
@@ -15,13 +15,14 @@ export function ComparePanel({ onClose }: { onClose: () => void }) {
   const builds = useStore((s) => s.builds);
   const ergo = useStore((s) => s.ergo);
   const stature = useStore((s) => s.driver.statureM);
+  const proportion = useStore((s) => s.driver.proportion);
   const unlock = useStore((s) => s.unlockRanges);
   const setErgoFor = useStore((s) => s.setErgoFor);
   const [busy, setBusy] = useState(false);
 
   const results = useMemo(
-    () => VEHICLE_ORDER.map((id) => ({ id, v: VEHICLES[id], r: evaluateFor(VEHICLES[id], builds[id], ergo[id], stature) })),
-    [builds, ergo, stature],
+    () => VEHICLE_ORDER.map((id) => ({ id, v: VEHICLES[id], r: evaluateFor(VEHICLES[id], builds[id], ergo[id], stature, proportion) })),
+    [builds, ergo, stature, proportion],
   );
 
   const fitAll = () => {
@@ -29,7 +30,7 @@ export function ComparePanel({ onClose }: { onClose: () => void }) {
     setTimeout(() => {
       for (const id of VEHICLE_ORDER) {
         const v = VEHICLES[id];
-        setErgoFor(id, autoFit(v, stature, effectiveRanges(v.cabin.ranges, unlock), ergo[id], { gaugePos: gaugePosFor(v, builds[id]) }));
+        setErgoFor(id, autoFit(v, stature, effectiveRanges(v.cabin.ranges, unlock), ergo[id], { gaugePos: gaugePosFor(v, builds[id]) }, proportion));
       }
       setBusy(false);
     }, 10);
@@ -40,7 +41,7 @@ export function ComparePanel({ onClose }: { onClose: () => void }) {
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <div className="modal-head">
           <h2>Same driver, three vehicles</h2>
-          <span className="muted">{formatStature(stature)} · each vehicle uses its own seat / wheel settings</span>
+          <span className="muted">{formatStature(stature)} · {formatProportion(proportion)} · each vehicle uses its own seat / wheel settings</span>
           <button className="accent-btn" onClick={fitAll} disabled={busy}>
             {busy ? 'Fitting…' : 'Auto-fit all'}
           </button>
