@@ -60,6 +60,7 @@ export const SLOT_LABELS: Record<string, string> = {
   neon: 'Neon',
   lightTint: 'Light tint',
   tint: 'Window tint',
+  seats: 'Seats',
   gaugePod: 'Gauge pod',
   gaugeWideband: 'Wideband gauge',
   gaugeBoost: 'Boost gauge',

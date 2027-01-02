@@ -138,6 +138,7 @@ export const evoXFE: Vehicle = {
     rims: 'evo-stock-rims',
     tires: 'evo-stock-tires',
     spoiler: 'evo-stock-wing',
+    seats: 'evo-stock-seats',
     tune: 'stock-ecu',
   },
   paints: [
@@ -160,5 +161,6 @@ export const evoXFE: Vehicle = {
     'Final Edition: black roof, dark BBS 18" wheels, 303 hp / 305 lb-ft (US rating).',
     'The battery is in the trunk behind a panel (2015 Lancer Evolution owner’s manual, S65D26L). The passenger-side position is an estimate; the manual does not name the side.',
     'Stock clutch torque capacity is an estimate.',
+    'The 2015 US Final Edition has cloth sport seats with red stitching. Mitsubishi marks heated front seats as not available on the FE. CarBuzz lists cloth seats as standard and leather seats as not available. RECARO lists Evolution X OEM seats with seat heating and leather covers.',
   ],
 };

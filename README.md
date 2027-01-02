@@ -61,6 +61,8 @@ All of these are installable from the menus (or at once with "Install all build-
 
 The compatibility checker knows how these interact: the downpipe / test pipe chain must mate, the wideband needs the extra bung, the gauges need the pod, the 3-port EBCS vents into the intake's port, the 3" intake wants the 3" inlet, the clutch must hold the engine's torque, and bolt-ons without a tune only deliver part of their gain.
 
+The 2015 US Final Edition has cloth sport seats with red stitching. Mitsubishi marks heated front seats as not available on the FE, and CarBuzz lists cloth seats as standard and leather seats as not available. RECARO leather heated seats are an installable interior mod. RECARO's Evolution X OEM page lists seat heating and leather, leather/fabric, or fabric covers. Seat weight is unpublished, so the mod does not change curb weight. Labor stays unavailable.
+
 ## Labor views
 
 Selecting a catalog part opens two garage drawings and a labor panel:

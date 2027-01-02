@@ -123,6 +123,16 @@ export const evoStockParts: Part[] = [
     stock: true,
     visual: [{ kind: 'mesh', mesh: 'evoWing', params: { kind: 'stock' } }],
   },
+  {
+    id: 'evo-stock-seats',
+    brand: 'Mitsubishi',
+    name: 'Factory cloth sport seats',
+    category: 'Interior',
+    slot: 'seats',
+    fits,
+    stock: true,
+    description: '2015 US Final Edition cloth sport seats with red stitching. CarBuzz lists cloth seats as standard and leather and heated front seats as not available. Mitsubishi marks heated front seats as not available on the FE.',
+  },
 ];
 
 /** Parts from the user's build sheet. */
@@ -420,6 +430,16 @@ export const evoExtraParts: Part[] = [
     slot: 'frontLip',
     fits,
     visual: [{ kind: 'mesh', mesh: 'frontLip', params: { color: '#1a1a1c' } }],
+  },
+  {
+    id: 'evo-recaro-leather-heated',
+    brand: 'RECARO',
+    name: 'Leather heated performance seats',
+    category: 'Interior',
+    slot: 'seats',
+    fits,
+    description:
+      'RECARO lists Evolution X OEM seats with seat heating and leather, leather/fabric, or fabric covers. This mod uses the leather heated version. The 2015 US Final Edition press kit lists heated front seats as not available on the FE.',
   },
   {
     id: 'evo-tune',

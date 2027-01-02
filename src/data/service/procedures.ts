@@ -110,6 +110,7 @@ const SLOT_VIEW: Record<string, { accessView: AccessView; view: ViewId; axis: Ve
   neon: { accessView: 'lighting', view: 'underbody', axis: [0, -1, 0] },
   lightTint: { accessView: 'lighting', view: 'front34', axis: [1, 0, 0] },
   tint: { accessView: 'glass', view: 'side', axis: [0, 0, 1] },
+  seats: { accessView: 'cabin', view: 'interior', axis: [0, 1, 0] },
   gaugePod: { accessView: 'cabin', view: 'interior', axis: [0, 0, -1] },
   gaugeWideband: { accessView: 'cabin', view: 'interior', axis: [0, 0, -1] },
   gaugeBoost: { accessView: 'cabin', view: 'interior', axis: [0, 0, -1] },

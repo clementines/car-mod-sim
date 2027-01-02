@@ -6,6 +6,7 @@ import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import type { Vec3 } from '../types';
 import { useStore } from '../store';
 import { VEHICLES } from '../data/vehicles';
+import { getPart } from '../data/parts';
 import { useErgoResult } from '../ergo/useErgo';
 import { getPreset } from './CameraPresets';
 import { bodyOffset } from './CarModel';
@@ -14,6 +15,7 @@ export function CameraRig() {
   const view = useStore((s) => s.view);
   const vehicleId = useStore((s) => s.vehicleId);
   const build = useStore((s) => s.builds[s.vehicleId]);
+  const selectedPartId = useStore((s) => s.selectedPartId);
   const ergo = useErgoResult();
   const controls = useRef<OrbitControlsImpl>(null);
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
@@ -23,13 +25,21 @@ export function CameraRig() {
   const { y: yOff } = bodyOffset(v, build);
   const e = ergo.posture.eye;
   const eye: Vec3 = [e.x + 0.03, e.y + yOff, e.z];
-  const preset = getPreset(view, v, eye, yOff);
+  const inspectingSeats = view === 'interior' && getPart(selectedPartId ?? undefined)?.slot === 'seats';
+  const preset = inspectingSeats
+    ? {
+        pos: [v.cabin.hPointMid[0] + 0.18, v.cabin.hPointMid[1] + 0.46 + yOff, v.cabin.driverZ - 2.2] as Vec3,
+        target: [v.cabin.hPointMid[0] + 0.04, v.cabin.hPointMid[1] + 0.3 + yOff, v.cabin.driverZ] as Vec3,
+        fov: 40,
+        firstPerson: false,
+      }
+    : getPreset(view, v, eye, yOff);
   const firstPerson = preset.firstPerson;
-  const eyeKey = firstPerson ? eye.map((n) => n.toFixed(3)).join(',') : '';
+  const eyeKey = firstPerson ? eye.map((n) => n.toFixed(3)).join(',') : inspectingSeats ? 'seats' : '';
 
   useEffect(() => {
     anim.current = { pos: new THREE.Vector3(...preset.pos), target: new THREE.Vector3(...preset.target), fov: preset.fov };
-  }, [view, vehicleId, eyeKey]);
+  }, [view, vehicleId, eyeKey, inspectingSeats]);
 
   useEffect(() => {
     const c = controls.current;

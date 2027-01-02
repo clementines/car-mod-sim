@@ -4,13 +4,14 @@ import { useStore } from '../store';
 import { procedureFor } from '../data/service/procedures';
 import { getPart } from '../data/parts';
 
-function anchorOf(v: Vehicle, proc: ServiceProcedure): [number, number, number] {
+function anchorOf(v: Vehicle, proc: ServiceProcedure, slot: string): [number, number, number] {
   const a = v.anchors;
   if (proc.accessView === 'clutch') return a.clutch ?? a.transmission ?? [1, 0.5, -0.3];
   if (proc.accessView === 'filter') return a.dpf ?? a.exhaustStart ?? [0.5, 0.25, 0.1];
   if (proc.accessView === 'catback') return a.muffler ?? a.exhaustStart ?? [-1.4, 0.3, 0.2];
   if (proc.accessView === 'wheel' || proc.accessView === 'suspension') return [v.dims.wheelbase / 2, 0.35, v.dims.trackFront / 2];
   if (proc.accessView === 'engine') return a.engine ?? [1.3, 0.6, 0];
+  if (slot === 'seats') return [v.cabin.hPointMid[0], v.cabin.hPointMid[1] + 0.12, v.cabin.driverZ];
   if (proc.accessView === 'cabin') return a.dashTop ?? [0.5, 1, -0.2];
   return [0, 0.6, 0];
 }
@@ -23,7 +24,7 @@ export function LaborViews({ v }: { v: Vehicle }) {
   const part = getPart(partId ?? undefined);
   if (!proc || !part) return null;
 
-  const origin = anchorOf(v, proc);
+  const origin = anchorOf(v, proc, part.slot);
   const axis = proc.removalAxis;
   const pieces = proc.orderAvailable ? proc.pieces : [{ callout: 0, name: part.name }];
 

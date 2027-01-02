@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import type { Build, Vec3, Vehicle, ViewId } from '../types';
 import { useStore } from '../store';
 import { VEHICLES } from '../data/vehicles';
+import { getPart } from '../data/parts';
 import { lightTint, meshVisuals, neonColor, rideHeight, stockTireDiameter, tintOpacity, wheelSetup } from '../data/derive';
 import { ProceduralBody, type BodyClip } from './procedural/Body';
 import { Wheel } from './procedural/Wheel';
@@ -158,7 +159,8 @@ export function CarModel() {
   const laborCutaway = mode === 'garage' && !!selectedPartId && laborMode === 'cutaway';
   const xray = XRAY_VIEWS.includes(view) || laborCutaway || (mode === 'ergo' && view === 'ergoSide');
   const cutaway = mode === 'ergo' || view === 'interior';
-  const firstPerson = view === 'driverEye' || view === 'interior';
+  const inspectingSeats = view === 'interior' && getPart(selectedPartId ?? undefined)?.slot === 'seats';
+  const firstPerson = (view === 'driverEye' || view === 'interior') && !inspectingSeats;
 
   const clip: BodyClip | null = useMemo(() => {
     if (!cutaway) return null;
@@ -225,7 +227,7 @@ export function CarModel() {
           procedural
         )}
         <Mechanicals v={v} />
-        <Cabin v={v} settings={settings} engineOn={engineOn} showHeadliner={!XRAY_VIEWS.includes(view)} />
+        <Cabin v={v} settings={settings} engineOn={engineOn} showHeadliner={!XRAY_VIEWS.includes(view)} recaro={build.parts.seats === 'evo-recaro-leather-heated'} />
         {meshVisuals(build).map(({ partId, mesh, params }) => {
           const M = PART_MESHES[mesh];
           return M ? <M key={`${partId}:${mesh}`} v={v} params={params} ctx={ctx} /> : null;

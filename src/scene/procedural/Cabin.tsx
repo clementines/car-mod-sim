@@ -6,30 +6,122 @@ import { resolveCabin } from '../../ergo/kinematics';
 import { MAT, colorMat } from '../materials';
 import { Box, Cyl } from '../primitives';
 
-function Seat({ x, y, z, tilt, recline, length, backHeight, sport }: { x: number; y: number; z: number; tilt: number; recline: number; length: number; backHeight: number; sport: boolean }) {
+function Seat({
+  x,
+  y,
+  z,
+  tilt,
+  recline,
+  length,
+  backHeight,
+  sport,
+  recaro,
+  stitch,
+}: {
+  x: number;
+  y: number;
+  z: number;
+  tilt: number;
+  recline: number;
+  length: number;
+  backHeight: number;
+  sport: boolean;
+  recaro: boolean;
+  stitch: boolean;
+}) {
   const D = Math.PI / 180;
+  const shell = recaro ? colorMat('#121316', 0.34, 0.22) : MAT.seat();
+  const bolster = recaro ? colorMat('#0c0d10', 0.3, 0.24) : MAT.seatAccent();
+  const insert = recaro ? colorMat('#2a2c31', 0.72, 0.04) : shell;
+  const stitchMat = colorMat(recaro ? '#8d1a22' : '#c3121c', 0.55, 0.05);
+  const heat = colorMat('#c46a28', 0.45, 0.05);
+  const bolsterZ = recaro ? 0.25 : 0.22;
+  const bolsterH = recaro ? 0.16 : 0.1;
   return (
     <group position={[x, y, z]}>
       <group rotation={[0, 0, tilt * D]}>
-        <Box pos={[length / 2 - 0.12, -0.14, 0]} size={[length, 0.12, 0.5]} material={MAT.seat()} />
-        {sport && (
+        <Box pos={[length / 2 - 0.12, -0.14, 0]} size={[length, 0.12, recaro ? 0.44 : 0.5]} material={shell} />
+        {(sport || recaro) && (
           <>
-            <Box pos={[length / 2 - 0.12, -0.08, 0.22]} size={[length * 0.9, 0.1, 0.07]} material={MAT.seatAccent()} />
-            <Box pos={[length / 2 - 0.12, -0.08, -0.22]} size={[length * 0.9, 0.1, 0.07]} material={MAT.seatAccent()} />
+            <Box pos={[length / 2 - 0.12, -0.07, bolsterZ]} size={[length * 0.92, bolsterH, recaro ? 0.1 : 0.07]} material={bolster} />
+            <Box pos={[length / 2 - 0.12, -0.07, -bolsterZ]} size={[length * 0.92, bolsterH, recaro ? 0.1 : 0.07]} material={bolster} />
+          </>
+        )}
+        {recaro && <Box pos={[length / 2 - 0.12, -0.075, 0]} size={[length * 0.62, 0.012, 0.2]} material={insert} />}
+        {stitch && (
+          <>
+            <Box pos={[length / 2 - 0.12, -0.068, 0.11]} size={[length * 0.72, 0.008, 0.01]} material={stitchMat} />
+            <Box pos={[length / 2 - 0.12, -0.068, -0.11]} size={[length * 0.72, 0.008, 0.01]} material={stitchMat} />
+          </>
+        )}
+        {recaro && (
+          <>
+            <Box pos={[length / 2 - 0.1, -0.058, 0]} size={[0.16, 0.012, 0.17]} material={heat} />
+            <Box pos={[length / 2 - 0.08, -0.04, bolsterZ + 0.055]} size={[0.14, 0.018, 0.012]} material={heat} />
           </>
         )}
       </group>
       <group rotation={[0, 0, recline * D]}>
-        <Box pos={[-0.17, backHeight / 2 - 0.12, 0]} size={[0.12, backHeight, 0.5]} material={MAT.seat()} />
-        {sport && (
+        <Box pos={[-0.17, backHeight / 2 - 0.12, 0]} size={[recaro ? 0.13 : 0.12, backHeight, recaro ? 0.4 : 0.5]} material={shell} />
+        {(sport || recaro) && (
           <>
-            <Box pos={[-0.12, backHeight / 2 - 0.15, 0.23]} size={[0.12, backHeight * 0.8, 0.07]} material={MAT.seatAccent()} />
-            <Box pos={[-0.12, backHeight / 2 - 0.15, -0.23]} size={[0.12, backHeight * 0.8, 0.07]} material={MAT.seatAccent()} />
+            <Box pos={[-0.11, backHeight / 2 - 0.12, recaro ? 0.25 : 0.23]} size={[recaro ? 0.17 : 0.12, backHeight * (recaro ? 0.9 : 0.8), recaro ? 0.11 : 0.07]} material={bolster} />
+            <Box pos={[-0.11, backHeight / 2 - 0.12, recaro ? -0.25 : -0.23]} size={[recaro ? 0.17 : 0.12, backHeight * (recaro ? 0.9 : 0.8), recaro ? 0.11 : 0.07]} material={bolster} />
           </>
         )}
-        <Box pos={[-0.17, backHeight - 0.02, 0]} size={[0.1, 0.2, 0.28]} material={MAT.seat()} />
+        {recaro && (
+          <>
+            <Box pos={[-0.1, backHeight * 0.46, 0]} size={[0.02, backHeight * 0.52, 0.2]} material={insert} />
+            <Box pos={[-0.09, backHeight * 0.78, 0.145]} size={[0.08, 0.16, 0.07]} material={insert} />
+            <Box pos={[-0.09, backHeight * 0.78, -0.145]} size={[0.08, 0.16, 0.07]} material={insert} />
+            <Box pos={[-0.08, backHeight * 0.78, 0.22]} size={[0.14, 0.2, 0.09]} material={bolster} />
+            <Box pos={[-0.08, backHeight * 0.78, -0.22]} size={[0.14, 0.2, 0.09]} material={bolster} />
+            <Box pos={[-0.085, backHeight * 0.4, 0]} size={[0.012, 0.14, 0.15]} material={heat} />
+            <Box pos={[-0.02, backHeight * 0.4, 0.31]} size={[0.012, 0.12, 0.012]} material={heat} />
+            <Box pos={[-0.17, backHeight + 0.06, 0]} size={[0.11, 0.28, 0.26]} material={shell} />
+            <Box pos={[-0.16, backHeight + 0.04, 0.15]} size={[0.1, 0.2, 0.05]} material={bolster} />
+            <Box pos={[-0.16, backHeight + 0.04, -0.15]} size={[0.1, 0.2, 0.05]} material={bolster} />
+            <group position={[-0.108, backHeight + 0.08, 0]}>
+              <RecaroMark face={1} />
+            </group>
+            <group position={[-0.232, backHeight + 0.08, 0]}>
+              <RecaroMark face={-1} />
+            </group>
+          </>
+        )}
+        {stitch && (
+          <>
+            <Box pos={[-0.095, backHeight / 2 - 0.12, 0.09]} size={[0.008, backHeight * 0.62, 0.01]} material={stitchMat} />
+            <Box pos={[-0.095, backHeight / 2 - 0.12, -0.09]} size={[0.008, backHeight * 0.62, 0.01]} material={stitchMat} />
+          </>
+        )}
+        {!recaro && <Box pos={[-0.17, backHeight - 0.02, 0]} size={[0.1, 0.2, 0.28]} material={shell} />}
       </group>
     </group>
+  );
+}
+
+function RecaroMark({ face }: { face: 1 | -1 }) {
+  const tex = useMemo(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 256;
+    canvas.height = 64;
+    const ctx = canvas.getContext('2d')!;
+    ctx.clearRect(0, 0, 256, 64);
+    ctx.fillStyle = '#d5dbe2';
+    ctx.font = 'bold 34px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('RECARO', 128, 34);
+    const map = new THREE.CanvasTexture(canvas);
+    map.colorSpace = THREE.SRGBColorSpace;
+    return map;
+  }, []);
+  return (
+    <mesh rotation={[0, (face * Math.PI) / 2, 0]}>
+      <planeGeometry args={[0.15, 0.038]} />
+      <meshBasicMaterial map={tex} transparent toneMapped={false} side={THREE.DoubleSide} />
+    </mesh>
   );
 }
 
@@ -85,7 +177,19 @@ function ClusterFace({ engineOn, idleRpm, width, height }: { engineOn: boolean; 
   );
 }
 
-export function Cabin({ v, settings, engineOn, showHeadliner = true }: { v: Vehicle; settings: ErgoSettings; engineOn: boolean; showHeadliner?: boolean }) {
+export function Cabin({
+  v,
+  settings,
+  engineOn,
+  showHeadliner = true,
+  recaro = false,
+}: {
+  v: Vehicle;
+  settings: ErgoSettings;
+  engineOn: boolean;
+  showHeadliner?: boolean;
+  recaro?: boolean;
+}) {
   const c = v.cabin;
   const cab = resolveCabin(c, settings);
   const dz = c.driverZ;
@@ -95,6 +199,7 @@ export function Cabin({ v, settings, engineOn, showHeadliner = true }: { v: Vehi
   const dashBottom = cab.wheelCenter[1] - 0.3;
   const dashTop = b.beltHeight + 0.03;
   const sport = v.id === 'evoXFE';
+  const stitch = v.id === 'evoXFE';
   const col = cab.column * (Math.PI / 180);
   const wheelR = cab.wheelR;
   const D = Math.PI / 180;
@@ -139,7 +244,7 @@ export function Cabin({ v, settings, engineOn, showHeadliner = true }: { v: Vehi
       )}
 
       {/* seats */}
-      <Seat x={cab.hPoint[0]} y={cab.hPoint[1]} z={dz} tilt={cab.cushionTilt} recline={cab.recline} length={c.seatCushionLength} backHeight={c.seatBackHeight} sport={sport} />
+      <Seat x={cab.hPoint[0]} y={cab.hPoint[1]} z={dz} tilt={cab.cushionTilt} recline={cab.recline} length={c.seatCushionLength} backHeight={c.seatBackHeight} sport={sport} recaro={recaro} stitch={stitch} />
       <Seat
         x={c.hPointMid[0]}
         y={c.hPointMid[1]}
@@ -149,6 +254,8 @@ export function Cabin({ v, settings, engineOn, showHeadliner = true }: { v: Vehi
         length={c.seatCushionLength}
         backHeight={c.seatBackHeight}
         sport={sport}
+        recaro={recaro}
+        stitch={stitch}
       />
       {[-1, 1].map((s) => (
         <Box key={s} pos={[c.hPointMid[0] + 0.05, c.floorY + 0.02, dz + s * 0.18]} size={[0.5, 0.03, 0.03]} material={MAT.steel()} />
