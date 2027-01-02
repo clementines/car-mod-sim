@@ -6,9 +6,6 @@ const UNAVAILABLE = 'unavailable';
 const GOLF_CFG = '2013 Volkswagen Golf TDI, 4D Hatchback, Standard Trans';
 const EVO_LABOR_CFG = '2010–2015 Mitsubishi Lancer Evolution, 2.0L I4 Turbo 4B11T, AWD. The listing does not name the 5-speed or the Final Edition.';
 const EVO_MANUAL_CFG = 'Evo X repair manual, Group 21B clutch. Printed clutch type: single dry disc, diaphragm spring pull type, hydraulic control. The fetched pages do not print Final Edition or model year.';
-const F150_WHEEL_CFG = '2024-26MY F-150 (4X4 Super Crew Cab), Dark Trail Package, instruction sheet M-F150-W7. The aero-shield section names XL, STX, and XLT.';
-const F150_LABOR_CFG = '2026 Ford F-150, 2.7L V6 EcoBoost. The page does not name SuperCrew or STX.';
-
 const SRC = {
   golfFilter: {
     title: 'Particulate Filter With NOX Absorption Catalytic Converter',
@@ -74,16 +71,6 @@ const SRC = {
     title: 'TSB-16-22-001 TC-SST clutch assembly replacement',
     url: 'https://evoscan.github.io/evoscan-manuals/bulletins/TSB-16-22-001_201607_TC-SST%20TRANSMISSION%20CLUTCH%20ASSEMBLY%20REPLACEMENT%20PROCEDURES.pdf',
     configuration: '2008-2015 Lancer Evolution with TC-SST',
-  },
-  f150Wheel: {
-    title: 'Ford Performance instruction sheet M-F150-W7',
-    url: 'https://performanceparts.ford.com/download/instructionsheets/IS_M-F150-W7_091525.PDF',
-    configuration: F150_WHEEL_CFG,
-  },
-  f150Labor: {
-    title: '2026 Ford F-150 2.7L V6 EcoBoost labor times',
-    url: 'https://freelabortimes.com/ford/f-150/2026/2.7l-v6-ecoboost/',
-    configuration: F150_LABOR_CFG,
   },
   lemonTwoDoor: {
     title: 'Diesel Exhaust Particulate Filter Assembly: Remove & Replace',
@@ -410,80 +397,12 @@ function evoClutch(partId: string, stock: boolean): ServiceProcedure {
   };
 }
 
-function f150Wheel(partId: string, tire: boolean): ServiceProcedure {
-  const src = SRC.f150Wheel;
-  const laborSrc = SRC.f150Labor;
-  const removal = [
-    'With the vehicle in NEUTRAL, position it on a hoist.',
-    'If equipped, remove the center cap.',
-    'The sheet prints step 3 notices about wheel nuts and says to use a metric hexagonal socket. The action sentence for step 3 is not present in the extracted sheet text.',
-    'Remove the valve stem core and fully deflate the tire. Do not pull the valve stem, because it is connected to the TPMS sensor.',
-    'Separate the tire beads from the wheel without moving the beads past the wheel mid-plane.',
-    'Dismount the outer bead, then the inner bead.',
-    'If a new tire or wheel is installed, remove and discard the TPMS sensor screw and the valve stem.',
-  ].map((text) => line(text, src));
-  const installation = [
-    'Install the new valve stem and TPMS sensor assembly. Sensor-screw torque: 13 lb-in (1.5 Nm).',
-    'Mount the tire beads and seat them. Do not exceed 40 psi above the maximum sidewall pressure.',
-    'Clean the wheel and hub mounting surfaces. Apply anti-seize only to the wheel pilot bore and hub pilot.',
-    'Install the wheel and tire and install the wheel nuts. Tighten the nuts finger tight first.',
-    'Tighten the wheel nuts in a star pattern to 150 lb-ft (204 Nm), with the vehicle resting on the tires.',
-    'If equipped, install the center cap. Retighten the wheel nuts within 100 miles (160 km).',
-  ].map((text) => line(text, src));
-  return {
-    vehicleId: 'f150Stx',
-    partId,
-    assembly: line(tire ? 'Tire, wheel, wheel nuts, and TPMS sensor, as covered by the wheel instruction sheet.' : 'Wheel, tire, wheel nuts, center cap, and TPMS sensor.', src),
-    accessView: 'wheel',
-    view: 'wheel',
-    removalAxis: [0, 0, 1],
-    pieces: [
-      { callout: 1, name: 'Center cap' },
-      { callout: 2, name: 'Wheel nuts' },
-      { callout: 3, name: 'Wheel and tire' },
-      { callout: 4, name: 'Valve stem and TPMS sensor' },
-    ],
-    orderAvailable: true,
-    accessParts: [
-      line('Wheel hub and brake disc mounting surface, which stay on the vehicle.', src),
-      line('Hoist jacking points. The sheet says only the specified jacking points may be used.', src),
-    ],
-    removal,
-    installation,
-    fasteners: [
-      line('Wheel nuts: 150 lb-ft (204 Nm), star pattern, clean dry threads, vehicle resting on the tires.', src),
-      line('TPMS sensor-to-valve stem screw: 13 lb-in (1.5 Nm).', src),
-    ],
-    oneTime: [line('A new valve stem must be installed whenever a new tire or wheel is installed.', src)],
-    fluids: [line('Motorcraft High Temperature Nickel Anti-Seize Lubricant XL-2, applied only to the wheel pilot bore and hub pilot.', src)],
-    tools: [
-      line('Metric hexagonal socket.', src),
-      line('Wooden block, listed as general equipment for the valve stem.', src),
-      line('TPMS tool 204-D081A, used when training sensors.', src),
-    ],
-    labor: tire
-      ? {
-          operation: 'Tire Mount and Balance',
-          time: '0.9 hr',
-          label: 'Range 0.7 to 1.1 hr. Flat-rate time from the Open Labor Project. This is a tire job, not a single-wheel swap.',
-          source: laborSrc,
-        }
-      : null,
-    sources: tire ? [src, laborSrc] : [src, laborSrc],
-    unavailableNote: tire
-      ? 'The 2026 2.7L labor page lists tire mount and balance. It does not list a single-wheel swap.'
-      : 'A single-wheel hour is unavailable. The 2026 F-150 2.7L labor page lists tire mount and balance at 0.9 hr, tire balance, tire rotation, and TPMS jobs, and does not list a single-wheel swap. The regional-package sheet is not used: its product page says it is not compatible with STX.',
-  };
-}
-
 function sourced(vehicleId: VehicleId, partId: string): ServiceProcedure | null {
   if (vehicleId === 'golfTdi' && (partId === 'golf-stock-dpf' || partId === 'golf-dpf-delete')) return golfFilter(partId, partId === 'golf-dpf-delete');
   if (vehicleId === 'golfTdi' && partId === 'golf-stock-clutch') return golfClutch();
   if (vehicleId === 'golfTdi' && (partId === 'golf-stock-exhaust' || partId === 'golf-catback')) return golfCatback(partId);
   if (vehicleId === 'evoXFE' && partId === 'evo-stock-clutch') return evoClutch(partId, true);
   if (vehicleId === 'evoXFE' && partId === 'evo-clutch-kit-exedy') return evoClutch(partId, false);
-  if (vehicleId === 'f150Stx' && partId.startsWith('f150-') && ALL_PARTS.find((p) => p.id === partId)?.slot === 'rims') return f150Wheel(partId, false);
-  if (vehicleId === 'f150Stx' && ALL_PARTS.find((p) => p.id === partId)?.slot === 'tires') return f150Wheel(partId, true);
   return null;
 }
 

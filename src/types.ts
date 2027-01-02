@@ -5,7 +5,7 @@
 export type Vec2 = [number, number];
 export type Vec3 = [number, number, number];
 
-export type VehicleId = 'evoXFE' | 'f150Stx' | 'golfTdi';
+export type VehicleId = 'evoXFE' | 'traverseRs' | 'golfTdi';
 export type BodyStyle = 'sedan' | 'truck' | 'wagon' | 'hatch';
 export type DataSource = 'manufacturer' | 'estimate';
 

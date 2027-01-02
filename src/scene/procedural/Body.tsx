@@ -258,7 +258,7 @@ export function ProceduralBody({ v, paint, tint, lightTintColor, xray, clip }: P
         </group>
       )}
 
-      {v.body.style === 'hatch' && (
+      {(v.body.style === 'hatch' || v.body.style === 'wagon') && (
         <group>
           <Box pos={[b.grille.pos[0] + 0.01, b.grille.pos[1] + 0.02, 0]} size={[0.02, 0.025, b.grille.size[2] * 0.92]} material={xray ? GHOST : MAT.chrome()} />
           <Box pos={[Math.min(...b.lowerTop.map((p) => p[0])) + 0.04, 0.28, 0]} size={[0.08, 0.06, 1.35]} material={trim} />

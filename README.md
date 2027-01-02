@@ -5,7 +5,7 @@ A browser garage for three specific vehicles:
 | Vehicle | Id | Notes |
 | --- | --- | --- |
 | 2015 Mitsubishi Lancer Evolution Final Edition | `evoXFE` | Full aftermarket build sheet modeled (see below) |
-| 2026 Ford F-150 STX SuperCrew 4x4 (5.5 ft box) | `f150Stx` | 2.7 EcoBoost V6 or 5.0 Coyote V8 |
+| 2027 Chevrolet Traverse RS AWD | `traverseRs` | 2.5L turbo I4, 328 hp / 326 lb-ft, 8-speed automatic, 22" wheels. See Traverse RS below. |
 | 2013 Volkswagen Golf TDI 4-door | `golfTdi` | 2.0L turbodiesel, 6-speed manual, FWD hatch. DPF delete and South Bend Stage 2 Daily clutch are modeled. |
 
 Two modes:
@@ -70,7 +70,25 @@ Selecting a catalog part opens two garage drawings and a labor panel:
 
 The panel lists assembly, access parts, removal, installation, fasteners, one-time hardware, fluids, tools, and labor time. Each cited line carries its source title, URL, and the vehicle configuration printed on that page. Anything a matching public page does not support for this vehicle is marked **unavailable**. Steps, fasteners, tools, and hours come only from publicly posted repair pages and labor listings. Paint is not a catalog part.
 
-Sourced records currently cover the Evo X factory clutch (Group 21B removal order; Open Labor Project 7.5 hr book-style estimate for 2010–2015 Lancer Evolution 2.0L I4 Turbo 4B11T AWD), the Golf TDI factory clutch and cat-back, the Golf particulate-filter assembly as workshop removal and installation of that assembly (VW bulletin 26741931, 330 TU for 2010–2014 Golf CJAA), F-150 wheel-nut torque from the Ford Performance W7 sheet, and F-150 tire mount and balance at 0.9 hr on the 2026 2.7L labor page. The Golf filter records describe filter-assembly service. Other parts, including aftermarket clutches and the Tomei muffler, stay unavailable until a matching public page is found.
+Sourced records currently cover the Evo X factory clutch (Group 21B removal order; Open Labor Project 7.5 hr book-style estimate for 2010–2015 Lancer Evolution 2.0L I4 Turbo 4B11T AWD), the Golf TDI factory clutch and cat-back, and the Golf particulate-filter assembly as workshop removal and installation of that assembly (VW bulletin 26741931, 330 TU for 2010–2014 Golf CJAA). The Golf filter records describe filter-assembly service. Other parts, including Traverse RS parts, aftermarket clutches, and the Tomei muffler, stay unavailable until a matching public page is found.
+
+## Traverse RS
+
+The modeled car is the 2027 Chevrolet Traverse RS, set up as AWD. Factory equipment is a 2.5L turbo I4 (328 hp / 326 lb-ft), an 8-speed automatic, 22" high-gloss black wheels, 275/45R22 tires, and a black roof. Spec-sheet dimensions used for the body are 204.49 in length, 79.57 in width without mirrors, 69.57 in height, 121 in wheelbase, and 4,793 lb curb weight. Chevrolet's own page rounds length to 204.4 in and lists overall width with mirrors as 87.8 in. Rim width, idle speed, cabin hard points, and adjustment ranges are estimates.
+
+These are installable from the Traverse menus:
+
+| Part | What it is | Slot |
+| --- | --- | --- |
+| Lowering springs | About 1.2" lower. Ride height and weight are estimates. | Springs / lift |
+| 20x8.5 and 22x9 wheels | Aftermarket rim options beside the factory 22" black wheels | Rims |
+| 275/50R20 | All-season tire sized for a 20" wheel | Tires |
+| Cold air intake | Generic intake. Power and torque gains are estimates. | Intake |
+| Dual-tip cat-back | Generic exhaust. Power and torque gains are estimates. | Cat-back |
+| Performance tune | Generic ECU calibration. Power and torque gains are estimates. | ECU |
+| Roof spoiler, front lip, running boards, mud flaps | Visual body parts. Spoiler and running-board weights are estimates. | Body Kit |
+
+Traverse labor views stay unavailable until a matching public repair page or labor listing is found. Saved F-150 builds are ignored when the stored vehicle id is no longer in the garage.
 
 ## Golf TDI mods
 
@@ -88,11 +106,11 @@ These are installable from the Golf menus:
 - **Power / torque gains are estimates** (marked `EST.`) unless the manufacturer publishes a figure. Real results depend on the tune, fuel and dyno. The Tomei muffler's 34.5 lb reduction is Tomei's published figure. The Golf DPF delete gains stay estimates.
 - **Ergonomics** use anthropometric segment ratios scaled by stature and a 2D two-bone IK model of the driver. The Leg / torso slider is an estimate: at the long-leg end it transfers 4% of stature from the trunk onto the thighs and shanks, and foot, arm, and head sizes stay on stature. Cabin hard points (H-point, heel point, wheel center, cluster, headliner) are estimated from published headroom / legroom figures, and adjustment ranges are estimates for each vehicle. Comfort ranges follow published preferred-driving-posture studies (Porter & Gyi; Hanson et al.). Treat the scores as comparative, not as a substitute for sitting in the car.
 - **Engine sound is synthesized**, not recorded. It follows each engine's cylinder count, firing order and idle speed. The Golf TDI uses a lower, diesel idle.
-- **Labor views** cite public repair pages and labor listings and label each citation with that page's vehicle configuration. A page for a different body, transmission, or engine appears only in the unavailable note. Forum posts and shop quotes stay out of the procedure and hour fields. Golf filter labor is the VW bulletin figure of 330 TU for 2010–2014 Golf CJAA. Evo clutch labor is the Open Labor Project 7.5 hr book-style estimate. F-150 single-wheel hours stay unavailable.
+- **Labor views** cite public repair pages and labor listings and label each citation with that page's vehicle configuration. A page for a different body, transmission, or engine appears only in the unavailable note. Forum posts and shop quotes stay out of the procedure and hour fields. Golf filter labor is the VW bulletin figure of 330 TU for 2010–2014 Golf CJAA. Evo clutch labor is the Open Labor Project 7.5 hr book-style estimate. Traverse RS labor stays unavailable.
 
 ## Dropping in real 3D models (.glb)
 
-If a file exists at `public/models/<vehicleId>.glb` (`evoXFE.glb`, `f150Stx.glb`, `golfTdi.glb`), it replaces the procedural body in showroom views. X-ray views keep the ghosted procedural shell, and the procedural wheels, cabin and part meshes stay in place.
+If a file exists at `public/models/<vehicleId>.glb` (`evoXFE.glb`, `traverseRs.glb`, `golfTdi.glb`), it replaces the procedural body in showroom views. X-ray views keep the ghosted procedural shell, and the procedural wheels, cabin and part meshes stay in place.
 
 Author the model in the **vehicle frame**:
 

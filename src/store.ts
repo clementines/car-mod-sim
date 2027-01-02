@@ -97,12 +97,12 @@ function sanitize(build: Build): Build {
 const initial = (() => {
   const builds = {
     evoXFE: defaultBuild('evoXFE'),
-    f150Stx: defaultBuild('f150Stx'),
+    traverseRs: defaultBuild('traverseRs'),
     golfTdi: defaultBuild('golfTdi'),
   } as Record<VehicleId, Build>;
   const ergo = {
     evoXFE: { ...VEHICLES.evoXFE.cabin.defaults },
-    f150Stx: { ...VEHICLES.f150Stx.cabin.defaults },
+    traverseRs: { ...VEHICLES.traverseRs.cabin.defaults },
     golfTdi: { ...VEHICLES.golfTdi.cabin.defaults },
   } as Record<VehicleId, ErgoSettings>;
   const stored = loadJson<{ builds?: Record<VehicleId, Build>; ergo?: Record<VehicleId, ErgoSettings>; vehicleId?: VehicleId; driver?: DriverState } | null>(

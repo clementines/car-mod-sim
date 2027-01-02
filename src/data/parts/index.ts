@@ -1,10 +1,10 @@
 import type { Part, PartCategory, VehicleId } from '../../types';
 import { commonParts } from './common';
 import { evoBuildSheetParts, evoExtraParts, evoStockParts } from './evoX';
-import { f150Parts } from './f150';
+import { traverseParts } from './traverse';
 import { golfParts } from './golf';
 
-export const ALL_PARTS: Part[] = [...commonParts, ...evoStockParts, ...evoBuildSheetParts, ...evoExtraParts, ...f150Parts, ...golfParts];
+export const ALL_PARTS: Part[] = [...commonParts, ...evoStockParts, ...evoBuildSheetParts, ...evoExtraParts, ...traverseParts, ...golfParts];
 
 const BY_ID = new Map(ALL_PARTS.map((p) => [p.id, p]));
 

@@ -22,7 +22,7 @@ function TransverseMechanicals({ v }: { v: Vehicle }) {
   const wb = v.dims.wheelbase / 2;
   const nose = Math.max(...v.body.lowerTop.map((p) => p[0]));
   const awd = v.drivenAxles !== 'fwd';
-  const stripe = v.id === 'evoXFE' ? '#c3121c' : '#2b2c30';
+  const stripe = v.id === 'evoXFE' || v.id === 'traverseRs' ? '#c3121c' : '#2b2c30';
   return (
     <group>
       <Box pos={e} size={[0.42, 0.46, 0.6]} material={MAT.castIron()} />

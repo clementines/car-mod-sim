@@ -1,6 +1,6 @@
 import type { Part, VehicleId } from '../../types';
 
-const ALL: VehicleId[] = ['evoXFE', 'f150Stx', 'golfTdi'];
+const ALL: VehicleId[] = ['evoXFE', 'traverseRs', 'golfTdi'];
 
 export const commonParts: Part[] = [
   {
